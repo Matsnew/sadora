@@ -147,10 +147,6 @@ thead th{font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing
 tbody th{font-weight:600;width:28%}
 tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .cmp td:nth-child(3){background:var(--fill)}
-.cmp4 td:nth-child(2){background:var(--fill)}
-.cmp4 td:nth-child(3){background:none}
-.bench td{font-variant-numeric:tabular-nums}
-.bench tr.own th,.bench tr.own td{background:var(--fill);font-weight:700}
 
 /* demo */
 .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:18px}
@@ -225,12 +221,7 @@ textarea{resize:vertical}
 .arr{align-self:center;color:var(--muted);font-size:1.2rem}
 @media (max-width:820px){.flow{flex-direction:column}.arr{transform:rotate(90deg);align-self:center}.fstep,.fout{flex:none}}
 
-/* hybrid */
-.hyb-diag{display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:center}
-.hyb-diag .arr{transform:none}
-.hyb-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hyb-split .box{display:flex;flex-direction:column;gap:4px}
-.hyb-split b.ph{font-size:1.3rem}
+/* lists */
 .ticks{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
 .ticks li{padding-left:22px;position:relative}
 .ticks li::before{content:"—";position:absolute;left:0;color:var(--muted)}
@@ -264,16 +255,12 @@ textarea{resize:vertical}
 .quote footer{font-size:.9rem;color:var(--muted)}
 .avatar{width:44px;height:44px;border-radius:50%;padding:0;font-size:9px}
 
-/* calc */
-.assume{border:1px dashed var(--anno-line);background:var(--anno-bg);border-radius:var(--r);padding:12px}
-.assume .label{color:var(--anno-fg)}
-.assume label{color:var(--anno-fg)}
-.calc-dl{margin:0;display:flex;flex-direction:column}
-.calc-dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
-.calc-dl dt{color:var(--muted)}
-.calc-dl dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-.calc-dl .tot dt{color:var(--fg);font-weight:700}
-.calc-dl .tot dd{font-size:1.25rem;font-weight:700}
+/* demo quota */
+.quota{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin-bottom:16px;background:var(--surface)}
+.quota b{font-variant-numeric:tabular-nums}
+.quota.over{border:2px solid var(--err)}
+.quota .imgph{width:160px;height:40px}
+[aria-disabled="true"]{opacity:.5;pointer-events:none}
 
 /* pilot */
 .steps{display:flex;flex-direction:column;gap:8px;padding-left:1.4em}
@@ -334,7 +321,7 @@ const L=(ru,uz)=>({ru,uz});
 const S={lang:"ru",page:"collection",anno:true,menu:false,tab:"listen",
   rec:{collection:"c2",sales:"s2"},translate:true,
   call:{step:"form"},asr:{state:"idle",lang:"auto"},tts:{state:"idle",lang:"uz-lat",voice:"dilnoza",text:null},
-  calc:{collection:{},sales:{}},demoPhone:"",leadSent:null};
+  quota:{left:5,max:5},demoPhone:"",leadSent:null};
 try{const sv=JSON.parse(localStorage.getItem("sodora-proto")||"{}");if(sv.lang==="uz"||sv.lang==="ru")S.lang=sv.lang;if(typeof sv.anno==="boolean")S.anno=sv.anno;}catch(e){}
 function save(){try{localStorage.setItem("sodora-proto",JSON.stringify({lang:S.lang,anno:S.anno}))}catch(e){}}
 
@@ -353,9 +340,7 @@ const UI={
   example:L("Пример разговора","Suhbat namunasi"),all_recs:L("Все записи","Barcha yozuvlar"),
   trusted:L("Нам доверяют","Bizga ishonishadi"),logo:L("[логотип]","[logotip]"),logo_short:L("лого","logo"),
   tg:L("Написать в Telegram","Telegramda yozish"),play:L("Воспроизвести","Ijro etish"),
-  ops:L("Операторы","Operatorlar"),vs_title:L("Операторы и Sodora AI: сравнение","Operatorlar va Sodora AI: taqqoslash"),
-  to_calc:L("Посчитать для вашей компании","Kompaniyangiz uchun hisoblash"),
-  demo_title:L("Послушайте и проверьте сами","O'zingiz tinglang va sinab ko'ring"),
+  ops:L("Операторы","Operatorlar"),vs_title:L("Операторы и Sodora AI: сравнение","Operatorlar va Sodora AI: taqqoslash"),  demo_title:L("Послушайте и проверьте сами","O'zingiz tinglang va sinab ko'ring"),
   demo_lead:L("Три способа убедиться в качестве: эталонные записи, звонок на ваш номер и тест распознавания и синтеза речи.","Sifatga ishonch hosil qilishning uch usuli: namunaviy yozuvlar, raqamingizga qo'ng'iroq va nutqni tanish hamda sintez testi."),
   tab_listen:L("Послушать записи","Yozuvlarni tinglash"),tab_call:L("Позвонить мне","Menga qo'ng'iroq"),tab_voice:L("Распознавание и синтез","Nutqni tanish va sintez"),
   hard:L("Сложный случай","Murakkab holat"),robot:L("Робот","Robot"),client:L("Клиент","Mijoz"),
@@ -403,16 +388,17 @@ const UI={
   listen:L("Послушать","Tinglash"),rec_soon:L("[запись будет добавлена]","[yozuv qo'shiladi]"),
   flow_title:L("Как проходит один звонок","Bitta qo'ng'iroq qanday o'tadi"),flow_out:L("Итог","Natija"),
   screenshot:L("[скриншот]","[skrinshot]"),screenshot_ph:L("[Заменить реальным скриншотом бэк-офиса с метриками продукта]","[Mahsulot metrikalari bilan haqiqiy bek-ofis skrinshotiga almashtirish]"),
-  why_title:L("Почему Sodora AI","Nega Sodora AI"),alt_title:L("Сравнение с альтернативами","Muqobillar bilan taqqoslash"),
-  alt_foreign:L("Зарубежные голосовые AI-платформы","Xorijiy ovozli AI-platformalar"),alt_ivr:L("Простые автообзвоны и IVR","Oddiy avto-qo'ng'iroqlar va IVR"),
+  why_title:L("Почему Sodora AI","Nega Sodora AI"),
   cases_title:L("Кейсы","Keyslar"),task:L("Задача","Vazifa"),solution:L("Решение","Yechim"),
   quote:L("«[Цитата клиента: что изменилось после запуска и в каких цифрах]»","«[Mijoz iqtibosi: ishga tushirilgandan keyin nima o'zgardi va qanday raqamlarda]»"),
   quote_by:L("[Имя Фамилия], [должность], [компания]","[Ism Familiya], [lavozim], [kompaniya]"),photo:L("[фото]","[foto]"),
-  calc_title:L("Посчитайте эффект для вашей компании","Kompaniyangiz uchun samarani hisoblang"),
-  calc_lead:L("Введите свои цифры, и расчёт обновится сразу. Коэффициенты основаны на результатах пилотов.","O'z raqamlaringizni kiriting, hisob darhol yangilanadi. Koeffitsiyentlar pilot natijalariga asoslangan."),
-  assume:L("Коэффициенты по результатам пилотов","Pilot natijalari bo'yicha koeffitsiyentlar"),calc_res:L("Результат в месяц","Oylik natija"),
-  calc_cta:L("Получить точный расчёт на ваших данных","O'z ma'lumotlaringiz bo'yicha aniq hisob olish"),calc_send:L("Отправить расчёт в Telegram","Hisobni Telegramga yuborish"),
   pay_title:L("Как считается стоимость","Narx qanday hisoblanadi"),
+  pay_lead:L("Подбираем модель под вашу задачу и объёмы.","Modelni vazifangiz va hajmlaringizga qarab tanlaymiz."),
+  pay_cta:L("Обсудить условия","Shartlarni muhokama qilish"),
+  quota:L("Осталось запросов","Qolgan so'rovlar"),
+  quota_note:L("Лимит обновляется каждый час. Один запрос — одно распознавание или один синтез.","Limit har soatda yangilanadi. Bitta so'rov — bitta tanish yoki bitta sintez."),
+  quota_over:L("Лимит запросов исчерпан. Попробуйте через час или оставьте заявку, и мы дадим расширенный тестовый доступ.","So'rovlar limiti tugadi. Bir soatdan keyin urinib ko'ring yoki ariza qoldiring, kengaytirilgan sinov ruxsatini beramiz."),
+  quota_cta:L("Получить тестовый доступ","Sinov ruxsatini olish"),
   pay_note:L("Точные условия назовём после короткого разговора о ваших объёмах.","Aniq shartlarni hajmlaringiz haqida qisqa suhbatdan keyin aytamiz."),
   pilot_title:L("Протестируйте на ваших данных","O'z ma'lumotlaringizda sinab ko'ring"),
   pilot_lead:L("По вопросам проведения тестирования на ваших данных оставьте контакты. Мы разберём ваш процесс, предложим формат теста и сравним результат с работой ваших операторов.","O'z ma'lumotlaringizda sinov o'tkazish bo'yicha kontaktlaringizni qoldiring. Jarayoningizni tahlil qilamiz, sinov formatini taklif qilamiz va natijani operatorlaringiz ishi bilan taqqoslaymiz."),
@@ -427,7 +413,8 @@ const UI={
   pdf_title:L("Презентация для руководства","Rahbariyat uchun taqdimot"),
   pdf_d:L("Коротко о решении, цифры и кейсы, чтобы согласовать тест внутри компании.","Yechim haqida qisqacha, raqamlar va keyslar — sinovni kompaniya ichida kelishish uchun."),
   pdf_btn:L("Получить PDF","PDF olish"),msgr_title:L("Удобнее в мессенджере?","Messenjerda qulayroqmi?"),
-  int_head:L("Интеграции и безопасность","Integratsiyalar va xavfsizlik"),int_title:L("Интеграции","Integratsiyalar"),sec_title:L("Безопасность и данные","Xavfsizlik va ma'lumotlar"),
+  int_title:L("Интеграции","Integratsiyalar"),int_lead:L("Подключаемся к вашим системам. Состав интеграций и формат размещения обсуждаем под ваш процесс.","Tizimlaringizga ulanamiz. Integratsiyalar tarkibi va joylashtirish formatini jarayoningizga qarab muhokama qilamiz."),
+  int_cta:L("Обсудить интеграции","Integratsiyalarni muhokama qilish"),sec_title:L("Безопасность","Xavfsizlik"),
   faq_title:L("Частые вопросы","Ko'p beriladigan savollar"),
   final_title:L("Остались вопросы?","Savollaringiz qoldimi?"),final_d:L("Напишите нам в Telegram или оставьте заявку на тестирование.","Telegramda yozing yoki sinov uchun ariza qoldiring."),
   final_cta:L("Оставить заявку","Ariza qoldirish"),other_solution:L("Другое решение Sodora AI","Sodora AIning boshqa yechimi"),
@@ -452,16 +439,6 @@ const SH={
     {t:L("Звонок","Qo'ng'iroq"),d:L("В разрешённое время, с правилами частоты","Ruxsat etilgan vaqtda, chastota qoidalari bilan")},
     {t:L("Диалог","Muloqot"),d:L("Идентификация, возражения, ответы на вопросы","Identifikatsiya, e'tirozlar, savollarga javoblar")}
   ],
-  hyb:{
-    title:L("Робот и ваши операторы — одна команда","Robot va operatorlaringiz — bitta jamoa"),
-    lead:L("Робот берёт на себя массовые однотипные звонки. Сложные случаи он передаёт людям вместе с расшифровкой и карточкой клиента.","Robot ommaviy bir xil qo'ng'iroqlarni o'z zimmasiga oladi. Murakkab holatlarni odamlarga matn va mijoz kartochkasi bilan birga uzatadi."),
-    points:[
-      L("Тёплый перевод прямо во время разговора: оператор видит расшифровку, клиенту не нужно ничего повторять","Suhbat davomida iliq uzatish: operator matnni ko'radi, mijoz hech narsani takrorlamaydi"),
-      L("Операторы занимаются сложными и дорогими случаями, а не рутиной","Operatorlar odatiy ishlar bilan emas, murakkab va qimmat holatlar bilan shug'ullanadi"),
-      L("Долю робота выбираете вы: от теста на 10% базы до полной автоматизации","Robot ulushini o'zingiz tanlaysiz: bazaning 10% dagi sinovdan to'liq avtomatlashtirishgacha")
-    ],
-    d1:L("100% базы","Bazaning 100%"),d3:L("закрывает робот, итог сразу в CRM","robot yopadi, natija darhol CRMga"),d4:L("тёплый перевод оператору с расшифровкой","matn bilan operatorga iliq uzatish")
-  },
   bo:{
     title:L("Бэк-офис: кампании, звонки и аналитика в одном месте","Bek-ofis: kampaniyalar, qo'ng'iroqlar va tahlil bir joyda"),
     lead:L("Вы сами запускаете кампании, слушаете любой разговор и видите результат в цифрах. Анализируются 100% звонков, а не выборка.","Kampaniyalarni o'zingiz ishga tushirasiz, istalgan suhbatni tinglaysiz va natijani raqamlarda ko'rasiz. Tanlanma emas, qo'ng'iroqlarning 100% tahlil qilinadi."),
@@ -487,24 +464,6 @@ const SH={
     {t:L("Голос вашего бренда","Brendingiz ovozi"),d:L("Создадим уникальный голос, который будет звучать только у вас: в звонках, IVR и рекламе.","Faqat sizda yangraydigan noyob ovoz yaratamiz: qo'ng'iroqlarda, IVRda va reklamada.")},
     {t:L("Платформа, а не один бот","Bitta bot emas, platforma"),d:L("У Sodora AI [N] продуктов: [голосовые ассистенты, входящая линия, речевая аналитика, транскрибация…]. Звонки — часть большой экосистемы.","Sodora AIda [N] ta mahsulot bor: [ovozli yordamchilar, kiruvchi liniya, nutq tahlili, transkripsiya…]. Qo'ng'iroqlar — katta ekotizimning bir qismi.")}
   ],
-  alt:[
-    [L("Качество узбекского","O'zbek tili sifati"),L("Собственные модели, [N]% точности","O'z modellarimiz, [N]% aniqlik"),L("Базовая поддержка, слабо с диалектами","Asosiy qo'llab-quvvatlash, shevalarda zaif"),L("Только заранее записанные фразы","Faqat oldindan yozilgan iboralar")],
-    [L("Смешанная узбекско-русская речь","Aralash o'zbek-rus nutqi"),L("Да","Ha"),L("Как правило, нет","Odatda yo'q"),L("Нет","Yo'q")],
-    [L("Живой диалог и возражения","Jonli muloqot va e'tirozlar"),L("Да","Ha"),L("Да","Ha"),L("Нет, только «нажмите 1»","Yo'q, faqat «1 ni bosing»")],
-    [L("Данные в Узбекистане","Ma'lumotlar O'zbekistonda"),L("Да, в том числе на ваших серверах","Ha, sizning serverlaringizda ham"),L("Нет, зарубежные серверы","Yo'q, xorijiy serverlar"),L("Зависит от поставщика","Yetkazib beruvchiga bog'liq")],
-    [L("Готовые сценарии для коллекшена и продаж","Undiruv va savdo uchun tayyor ssenariylar"),L("Библиотека из [N] сценариев","[N] ta ssenariy kutubxonasi"),L("Настраиваете сами","O'zingiz sozlaysiz"),L("Нет","Yo'q")],
-    [L("Локальные платежи и системы","Mahalliy to'lovlar va tizimlar"),L("Payme, Click, [банковские системы]","Payme, Click, [bank tizimlari]"),L("Нет","Yo'q"),L("Частично","Qisman")],
-    [L("Поддержка на русском и узбекском","Rus va o'zbek tillarida yordam"),L("Да, [локальная команда]","Ha, [mahalliy jamoa]"),L("Чаще на английском","Ko'pincha ingliz tilida"),L("Зависит от поставщика","Yetkazib beruvchiga bog'liq")]
-  ],
-  bench:{
-    title:L("Качество языка в цифрах","Til sifati raqamlarda"),
-    lead:L("Мы сравнили распознавание речи на реальных телефонных разговорах на узбекском и русском. Методика и тестовый набор открыты.","Nutqni tanishni o'zbek va rus tillaridagi haqiqiy telefon suhbatlarida taqqosladik. Metodika va test to'plami ochiq."),
-    cols:[L("Модель","Model"),L("Узбекский, WER","O'zbekcha, WER"),L("Русский, WER","Ruscha, WER"),L("Смешанная речь, WER","Aralash nutq, WER"),L("Синтез, MOS","Sintez, MOS")],
-    rows:["Sodora AI",L("Модель A [Google Cloud Speech-to-Text]","Model A [Google Cloud Speech-to-Text]"),L("Модель B [Microsoft Azure Speech]","Model B [Microsoft Azure Speech]"),L("Модель C [OpenAI Whisper / gpt-4o-transcribe]","Model C [OpenAI Whisper / gpt-4o-transcribe]"),L("Модель D [Yandex SpeechKit]","Model D [Yandex SpeechKit]"),L("Модель E [ElevenLabs]","Model E [ElevenLabs]"),L("Модель F [локальное решение для узбекского]","Model F [o'zbek tili uchun mahalliy yechim]")],
-    expl:L("WER — доля ошибок в словах: чем меньше, тем лучше. MOS — оценка естественности синтеза носителями языка по шкале от 1 до 5.","WER — so'zlardagi xatolar ulushi: qancha kam bo'lsa, shuncha yaxshi. MOS — til egalari tomonidan sintez tabiiyligiga 1 dan 5 gacha shkalada berilgan baho."),
-    meth:L("Тестовый набор: [N] часов телефонных разговоров, [N] дикторов из [N] регионов. Дата замера: [месяц, год].","Test to'plami: [N] soatlik telefon suhbatlari, [N] ta hududdan [N] ta so'zlovchi. O'lchov sanasi: [oy, yil]."),
-    btn:L("Методика и тестовый набор","Metodika va test to'plami")
-  },
   pay:[
     {t:L("За минуту разговора","Suhbat daqiqasi uchun"),d:L("Подходит для старта и тестирования","Boshlash va sinov uchun mos")},
     {t:L("За успешный контакт","Muvaffaqiyatli aloqa uchun"),d:L("Платите только за разговоры с нужным человеком","Faqat kerakli odam bilan suhbat uchun to'laysiz")}
@@ -516,15 +475,13 @@ const SH={
     L("Показываем отчёт с цифрами и решаем, что дальше","Raqamlar bilan hisobot ko'rsatamiz va keyingi qadamni hal qilamiz")
   ],
   int:[
-    L("SIP-телефония и операторы связи","SIP-telefoniya va aloqa operatorlari"),
-    L("REST API и вебхуки","REST API va vebxuklar"),
-    L("CRM: [amoCRM, Bitrix24, собственные системы]","CRM: [amoCRM, Bitrix24, o'z tizimlaringiz]"),
-    L("Платёжные ссылки Payme и Click","Payme va Click to'lov havolalari"),
-    L("SMS и Telegram-бот для ссылок и напоминаний","Havolalar va eslatmalar uchun SMS va Telegram-bot")
+    {t:L("Ваш колл-центр","Koll-markazingiz"),d:L("Перевод звонка на вашего оператора вместе с расшифровкой разговора","Qo'ng'iroqni suhbat matni bilan birga operatoringizga uzatish")},
+    {t:L("CRM","CRM"),d:L("Итог каждого звонка в карточке клиента: [amoCRM, Bitrix24, собственные системы]","Har bir qo'ng'iroq natijasi mijoz kartochkasida: [amoCRM, Bitrix24, o'z tizimlaringiz]")},
+    {t:L("Телефония","Telefoniya"),d:L("SIP-подключение и операторы связи","SIP-ulanish va aloqa operatorlari")},
+    {t:L("Оплата","To'lov"),d:L("Ссылки Payme и Click в SMS или Telegram после звонка","Qo'ng'iroqdan keyin SMS yoki Telegramda Payme va Click havolalari")},
+    {t:L("API и вебхуки","API va vebxuklar"),d:L("Запуск кампаний и получение результатов из ваших систем","Kampaniyalarni ishga tushirish va natijalarni tizimlaringizga olish")}
   ],
   sec:[
-    L("Данные хранятся в Узбекистане: в локальном облаке или на ваших серверах","Ma'lumotlar O'zbekistonda saqlanadi: mahalliy bulutda yoki sizning serverlaringizda"),
-    L("Соответствие закону «О персональных данных» [уточнить формулировку]","«Shaxsga doir ma'lumotlar to'g'risida»gi qonunga muvofiqlik [aniqlashtirish]"),
     L("Шифрование записей и данных клиентов","Yozuvlar va mijoz ma'lumotlarini shifrlash"),
     L("Роли, права доступа и журнал действий","Rollar, kirish huquqlari va harakatlar jurnali")
   ],
@@ -532,11 +489,10 @@ const SH={
   asrHints:[L("Сумму: «bir million ikki yuz ellik ming so'm»","Summa: «bir million ikki yuz ellik ming so'm»"),L("Дату: «o'n ikkinchi dekabrgacha»","Sana: «o'n ikkinchi dekabrgacha»"),L("Смешанную речь: «Ertaga oplata qilaman, xavotir olmang»","Aralash nutq: «Ertaga oplata qilaman, xavotir olmang»"),L("Фразу на своём диалекте","O'z shevangizdagi gap")],
   faq:[
     {q:L("Поймут ли клиенты, что говорят с роботом?","Mijozlar robot bilan gaplashayotganini tushunadimi?"),a:L("Робот звучит естественно, но мы рекомендуем в начале разговора представляться автоматическим помощником: это честно и снижает раздражение. Формулировку согласуем с вами.","Robot tabiiy eshitiladi, lekin suhbat boshida avtomatik yordamchi sifatida tanishtirishni tavsiya qilamiz: bu halol va norozilikni kamaytiradi. Iborani siz bilan kelishamiz.")},
-    {q:L("Что, если клиент грубит или задаёт нестандартный вопрос?","Mijoz qo'pollik qilsa yoki nostandart savol bersa-chi?"),a:L("Срабатывают правила эскалации: робот переводит разговор на оператора вместе с расшифровкой или корректно завершает звонок и создаёт задачу в CRM.","Eskalatsiya qoidalari ishga tushadi: robot suhbatni matn bilan birga operatorga uzatadi yoki qo'ng'iroqni to'g'ri yakunlab, CRMda vazifa yaratadi.")},
+    {q:L("Что, если клиент грубит или задаёт нестандартный вопрос?","Mijoz qo'pollik qilsa yoki nostandart savol bersa-chi?"),a:L("Робот корректно завершает разговор и создаёт задачу в CRM. Если подключена интеграция с вашим колл-центром, он может сразу перевести звонок на оператора вместе с расшифровкой.","Robot suhbatni to'g'ri yakunlaydi va CRMda vazifa yaratadi. Koll-markazingiz bilan integratsiya ulangan bo'lsa, qo'ng'iroqni matn bilan birga darhol operatorga uzatishi mumkin.")},
     {q:L("Сколько занимает запуск?","Ishga tushirish qancha vaqt oladi?"),a:L("Тестирование — [N] недель с момента получения скриптов и тестовой базы. Типовой сценарий из библиотеки запускается быстрее.","Sinov — skriptlar va test bazasi olingandan keyin [N] hafta. Kutubxonadagi tipik ssenariy tezroq ishga tushadi.")},
     {q:L("Можно использовать наши скрипты и наш голос?","Bizning skriptlarimiz va ovozimizdan foydalansa bo'ladimi?"),a:L("Да. Сценарий строится на ваших скриптах, а голос можно выбрать из библиотеки или создать уникальный голос бренда.","Ha. Ssenariy skriptlaringiz asosida quriladi, ovozni esa kutubxonadan tanlash yoki noyob brend ovozini yaratish mumkin.")},
     {q:L("Как это подключается к нашей CRM?","Bu CRMimizga qanday ulanadi?"),a:L("Через API и вебхуки или готовые коннекторы. Итог каждого звонка попадает в карточку клиента.","API va vebxuklar yoki tayyor konnektorlar orqali. Har bir qo'ng'iroq natijasi mijoz kartochkasiga tushadi.")},
-    {q:L("Где хранятся данные?","Ma'lumotlar qayerda saqlanadi?"),a:L("В Узбекистане: в локальном облаке или на ваших серверах.","O'zbekistonda: mahalliy bulutda yoki sizning serverlaringizda.")},
     {q:L("Сколько это стоит?","Bu qancha turadi?"),a:L("Зависит от объёма и модели оплаты: за минуту, за успешный контакт или за результат. Точный расчёт подготовим после короткого разговора.","Hajm va to'lov modeliga bog'liq: daqiqa uchun, muvaffaqiyatli aloqa uchun yoki natija uchun. Aniq hisobni qisqa suhbatdan keyin tayyorlaymiz.")}
   ],
   platform:[L("[Голосовые ассистенты]","[Ovozli yordamchilar]"),L("[Речевая аналитика]","[Nutq tahlili]"),L("[Транскрибация]","[Transkripsiya]"),L("[Синтез речи]","[Nutq sintezi]")]
@@ -549,7 +505,7 @@ collection:{
   name:L("AI-коллектор","AI-kollektor"),short:L("прозвон всей просрочки в первый день","barcha muddati o'tgan qarzlarga birinchi kunda qo'ng'iroq"),
   eyebrow:L("Решения · Коллекшен","Yechimlar · Qarzlarni undirish"),
   h1:L("AI-коллектор, который прозванивает всю просрочку в первый же день — на узбекском и русском","Muddati o'tgan barcha qarzdorlarga birinchi kunning o'zidayoq qo'ng'iroq qiladigan AI-kollektor — o'zbek va rus tillarida"),
-  sub:L("Робот напоминает о платеже, договаривается о дате оплаты, отрабатывает возражения и записывает обещания в вашу CRM. Сложные случаи передаёт операторам.","Robot to'lov haqida eslatadi, to'lov sanasini kelishadi, e'tirozlarga javob beradi va va'dalarni CRM tizimingizga yozib qo'yadi. Murakkab holatlarni operatorlarga uzatadi."),
+  sub:L("Робот напоминает о платеже, договаривается о дате оплаты, отрабатывает возражения и записывает обещания в вашу CRM.","Robot to'lov haqida eslatadi, to'lov sanasini kelishadi, e'tirozlarga javob beradi va va'dalarni CRM tizimingizga yozib qo'yadi."),
   heroRec:"c2",
   problem:{
     title:L("Сколько стоит коллекшен силами людей","Odamlar kuchi bilan undiruv qanchaga tushadi"),
@@ -602,10 +558,9 @@ collection:{
     {t:L("Контроль обещания","Va'da nazorati"),when:L("На следующий день после обещанной даты","Va'da qilingan sanadan keyingi kun"),does:L("Проверяет оплату; если её нет, выясняет причину и фиксирует новую дату","To'lovni tekshiradi; bo'lmasa, sababini aniqlab, yangi sanani qayd etadi"),res:L("[N]% обещаний выполняется","Va'dalarning [N]% bajariladi")},
     {t:L("Частичная оплата и реструктуризация","Qisman to'lov va restrukturizatsiya"),when:L("Клиент не может заплатить всю сумму","Mijoz butun summani to'lay olmaydi"),does:L("Предлагает варианты по правилам вашей компании и оформляет заявку","Kompaniyangiz qoidalariga ko'ra variantlar taklif qiladi va ariza rasmiylashtiradi"),res:L("Платёж вместо отказа","Rad o'rniga to'lov"),rec:"c3"},
     {t:L("Подтверждение оплаты","To'lovni tasdiqlash"),when:L("После поступления платежа","To'lov tushgandan keyin"),does:L("Благодарит, сообщает остаток и дату следующего платежа","Minnatdorchilik bildiradi, qoldiq va keyingi to'lov sanasini aytadi"),res:L("Меньше повторных просрочек","Takroriy kechikishlar kamroq")},
-    {t:L("Спорные случаи","Nizoli holatlar"),when:L("«Не брал кредит», жалоба, агрессия","«Kredit olmaganman», shikoyat, tajovuz"),does:L("Корректно фиксирует спор и переводит на оператора с расшифровкой","Nizoni to'g'ri qayd etadi va matn bilan operatorga uzatadi"),res:L("Без конфликтов, задача в CRM","Nizosiz, CRMda vazifa"),rec:"c6"}
+    {t:L("Спорные случаи","Nizoli holatlar"),when:L("«Не брал кредит», жалоба, агрессия","«Kredit olmaganman», shikoyat, tajovuz"),does:L("Корректно фиксирует спор, приостанавливает звонки и ставит задачу в CRM","Nizoni to'g'ri qayd etadi, qo'ng'iroqlarni to'xtatadi va CRMda vazifa qo'yadi"),res:L("Без конфликтов, задача в CRM","Nizosiz, CRMda vazifa"),rec:"c6"}
   ]},
-  flowOut:[L("Обещание оплаты → CRM и ссылка Payme/Click в SMS или Telegram","To'lov va'dasi → CRM va SMS yoki Telegramda Payme/Click havolasi"),L("Сложный случай → тёплый перевод оператору","Murakkab holat → operatorga iliq uzatish"),L("Не дозвонились → повтор по расписанию","Javob bermadi → jadval bo'yicha takrorlash")],
-  hybRule:L("Правила перевода на оператора задаёте вы: агрессия, спор, крупная сумма, VIP-клиент","Operatorga uzatish qoidalarini o'zingiz belgilaysiz: tajovuz, nizo, katta summa, VIP-mijoz"),
+  flowOut:[L("Обещание оплаты → CRM и ссылка Payme/Click в SMS или Telegram","To'lov va'dasi → CRM va SMS yoki Telegramda Payme/Click havolasi"),L("Сложный случай → задача в CRM или перевод оператору, если подключена интеграция","Murakkab holat → CRMda vazifa yoki integratsiya ulangan bo'lsa, operatorga uzatish"),L("Не дозвонились → повтор по расписанию","Javob bermadi → jadval bo'yicha takrorlash")],
   kpis:[L("Дозвон","Bog'lanish"),L("Обещаний оплаты","To'lov va'dalari"),L("Сумма обещаний","Va'dalar summasi"),L("Выполнено обещаний","Bajarilgan va'dalar")],
   expertise:{t:L("Экспертиза в коллекшене","Undiruv bo'yicha tajriba"),d:L("[N] кампаний для банков и микрофинансовых организаций. Библиотека отработанных сценариев и возражений: запускаемся не с нуля.","Banklar va mikromoliya tashkilotlari uchun [N] ta kampaniya. Sinalgan ssenariylar va e'tirozlar kutubxonasi: noldan boshlamaymiz.")},
   cases:[
@@ -613,23 +568,8 @@ collection:{
     {who:L("[Микрофинансовая организация]","[Mikromoliya tashkiloti]"),task:L("Снизить выход в просрочку","Muddati o'tishni kamaytirish"),sol:L("Напоминания до даты платежа и ссылка на оплату в SMS","To'lov sanasidan oldin eslatmalar va SMSda to'lov havolasi"),res:[L("−[N]% выходов в просрочку","Muddati o'tishga chiqish −[N]%"),L("Запуск за [N] дней","[N] kunda ishga tushirish")]},
     {who:L("[Телеком-оператор или коммунальная компания]","[Telekom operatori yoki kommunal kompaniya]"),task:L("Долги абонентов, [N] тыс. звонков в день","Abonentlar qarzi, kuniga [N] ming qo'ng'iroq"),sol:L("Массовый обзвон с выбором языка и графика","Til va jadval tanlovi bilan ommaviy qo'ng'iroqlar"),res:[L("[N] млрд сум возвращено","[N] mlrd so'm qaytarildi"),L("[N]% дозвона","[N]% bog'lanish")]}
   ],
-  calc:{
-    inputs:[
-      {id:"debtors",l:L("Клиентов в просрочке в месяц","Oyiga muddati o'tgan mijozlar"),v:20000,s:1000},
-      {id:"avgDebt",l:L("Средний просроченный платёж, сум","O'rtacha muddati o'tgan to'lov, so'm"),v:1500000,s:100000},
-      {id:"operators",l:L("Операторов на этом участке","Ushbu yo'nalishdagi operatorlar"),v:30,s:1},
-      {id:"opCost",l:L("Стоимость оператора в месяц, сум (зарплата, налоги, рабочее место)","Operatorning oylik narxi, so'm (ish haqi, soliqlar, ish joyi)"),v:7000000,s:500000}
-    ],
-    assume:[
-      {id:"share",l:L("Доля звонков, которую берёт робот, %","Robot oladigan qo'ng'iroqlar ulushi, %"),v:70,s:5},
-      {id:"uplift",l:L("Прирост возврата за счёт прозвона всей базы, п.п.","Butun bazaga qo'ng'iroq hisobiga qaytarish o'sishi, f.p."),v:3,s:0.5},
-      {id:"price",l:L("Стоимость Sodora AI за клиента в месяц, сум [заглушка]","Sodora AI narxi, bir mijoz uchun oyiga, so'm [vaqtinchalik]"),v:10000,s:1000}
-    ],
-    compute:v=>{const sav=v.operators*v.opCost*v.share/100,extra=v.debtors*v.avgDebt*v.uplift/100,cost=v.debtors*v.price,tot=sav+extra-cost;
-      return [{l:L("Экономия на операторах","Operatorlarda tejash"),val:sav},{l:L("Дополнительно возвращено","Qo'shimcha qaytarilgan"),val:extra},{l:L("Стоимость Sodora AI","Sodora AI narxi"),val:-cost},{l:L("Эффект в месяц","Oylik samara"),val:tot,tot:true},{l:L("Эффект в год","Yillik samara"),val:tot*12}];}
-  },
   payRes:{t:L("За результат","Natija uchun"),d:L("Процент от возвращённой суммы или оплата за каждое обещание оплаты","Qaytarilgan summadan foiz yoki har bir to'lov va'dasi uchun to'lov")},
-  intExtra:L("Банковские системы [уточнить список]","Bank tizimlari [ro'yxatni aniqlashtirish]"),
+  intExtra:{t:L("Банковские системы","Bank tizimlari"),d:L("Данные о просрочке и платежах [уточнить список]","Kechikish va to'lovlar haqida ma'lumotlar [ro'yxatni aniqlashtirish]")},
   secExtra:L("Окна звонков и лимиты частоты контактов по требованиям к взысканию","Undiruv talablariga ko'ra qo'ng'iroq oynalari va aloqa chastotasi cheklovlari"),
   faq:{q:L("Это соответствует требованиям к взысканию?","Bu undiruv talablariga mos keladimi?"),a:L("Робот звонит только в разрешённые часы, соблюдает лимиты частоты контактов и не отходит от согласованного сценария. Все разговоры записываются и анализируются.","Robot faqat ruxsat etilgan soatlarda qo'ng'iroq qiladi, aloqa chastotasi cheklovlariga rioya qiladi va kelishilgan ssenariydan chetga chiqmaydi. Barcha suhbatlar yozib olinadi va tahlil qilinadi.")}
 },
@@ -638,7 +578,7 @@ sales:{
   name:L("AI-продажи подписок","AI obuna savdosi"),short:L("продажа и продление подписок 24/7","obunalarni 24/7 sotish va uzaytirish"),
   eyebrow:L("Решения · Продажи подписок","Yechimlar · Obuna savdosi"),
   h1:L("AI-оператор, который продаёт подписки 24/7 — на узбекском и русском","Obunalarni 24/7 sotadigan AI-operator — o'zbek va rus tillarida"),
-  sub:L("Робот перезванивает новым лидам за секунды, продлевает и возвращает подписчиков, предлагает тарифы выше и передаёт горячих клиентов менеджерам.","Robot yangi lidlarga bir necha soniyada qo'ng'iroq qiladi, obunalarni uzaytiradi va ketgan obunachilarni qaytaradi, yuqoriroq tariflarni taklif qiladi va issiq mijozlarni menejerlarga uzatadi."),
+  sub:L("Робот перезванивает новым лидам за секунды, продлевает и возвращает подписчиков и предлагает тарифы выше.","Robot yangi lidlarga bir necha soniyada qo'ng'iroq qiladi, obunalarni uzaytiradi, ketgan obunachilarni qaytaradi va yuqoriroq tariflarni taklif qiladi."),
   heroRec:"s2",
   problem:{
     title:L("Сколько теряет отдел продаж на ручных звонках","Savdo bo'limi qo'lda qo'ng'iroqlarda qancha yo'qotadi"),
@@ -692,8 +632,7 @@ sales:{
     {t:L("Возврат ушедших","Ketganlarni qaytarish"),when:L("Через [N] дней после отмены подписки","Obuna bekor qilinganidan [N] kun keyin"),does:L("Выясняет причину ухода и предлагает персональное условие","Ketish sababini aniqlaydi va shaxsiy shart taklif qiladi"),res:L("[N]% возвращаются","[N]% qaytadi"),rec:"s4"},
     {t:L("Продажа по клиентской базе","Mijozlar bazasi bo'yicha sotuv"),when:L("Запуск новой подписки или акции","Yangi obuna yoki aksiya ishga tushganda"),does:L("Обзванивает всю базу за часы и передаёт горячих клиентов менеджерам","Butun bazaga soatlar ichida qo'ng'iroq qiladi va issiq mijozlarni menejerlarga uzatadi"),res:L("Вся база за [N] часов","Butun baza [N] soatda"),rec:"s6"}
   ]},
-  flowOut:[L("Продажа → CRM и ссылка на оформление в SMS или Telegram","Sotuv → CRM va SMS yoki Telegramda rasmiylashtirish havolasi"),L("Горячий лид → тёплый перевод менеджеру","Issiq lid → menejerga iliq uzatish"),L("Не дозвонились → повтор по расписанию","Javob bermadi → jadval bo'yicha takrorlash")],
-  hybRule:L("Правила перевода на менеджера задаёте вы: горячий лид, корпоративный клиент, нестандартный вопрос","Menejerga uzatish qoidalarini o'zingiz belgilaysiz: issiq lid, korporativ mijoz, nostandart savol"),
+  flowOut:[L("Продажа → CRM и ссылка на оформление в SMS или Telegram","Sotuv → CRM va SMS yoki Telegramda rasmiylashtirish havolasi"),L("Горячий лид → задача менеджеру или перевод звонка, если подключена интеграция","Issiq lid → menejerga vazifa yoki integratsiya ulangan bo'lsa, qo'ng'iroqni uzatish"),L("Не дозвонились → повтор по расписанию","Javob bermadi → jadval bo'yicha takrorlash")],
   kpis:[L("Дозвон","Bog'lanish"),L("Конверсия в продажу","Sotuvga konversiya"),L("Выручка","Tushum"),L("Причины отказа","Rad etish sabablari")],
   expertise:{t:L("Экспертиза в продажах","Savdo bo'yicha tajriba"),d:L("[N] кампаний для телекома, онлайн-сервисов и финтеха. Библиотека отработанных сценариев и возражений: запускаемся не с нуля.","Telekom, onlayn-servislar va fintex uchun [N] ta kampaniya. Sinalgan ssenariylar va e'tirozlar kutubxonasi: noldan boshlamaymiz.")},
   cases:[
@@ -701,24 +640,8 @@ sales:{
     {who:L("[Онлайн-сервис или стриминг]","[Onlayn-servis yoki striming]"),task:L("Перевод пробного периода в платную подписку","Sinov davrini pullik obunaga o'tkazish"),sol:L("Звонок за день до окончания пробного периода","Sinov davri tugashidan bir kun oldin qo'ng'iroq"),res:[L("Конверсия +[N]%","Konversiya +[N]%"),L("Стоимость продажи −[N]%","Sotuv narxi −[N]%")]},
     {who:L("[Банк или финтех]","[Bank yoki fintex]"),task:L("Продажа платного пакета услуг клиентам","Mijozlarga pullik xizmatlar paketini sotish"),sol:L("AI-продажи и тёплый перевод менеджеру","AI-savdo va menejerga iliq uzatish"),res:[L("+[N] млрд сум выручки","+[N] mlrd so'm tushum"),L("[N]% звонков без участия людей","Qo'ng'iroqlarning [N]% odamlarsiz")]}
   ],
-  calc:{
-    inputs:[
-      {id:"contacts",l:L("Контактов для обзвона в месяц","Oyiga qo'ng'iroq qilinadigan kontaktlar"),v:30000,s:1000},
-      {id:"subPrice",l:L("Цена подписки в месяц, сум","Oylik obuna narxi, so'm"),v:50000,s:5000},
-      {id:"lifetime",l:L("Сколько месяцев в среднем остаётся подписчик","Obunachi o'rtacha necha oy qoladi"),v:8,s:1},
-      {id:"operators",l:L("Операторов в продажах","Savdodagi operatorlar"),v:20,s:1},
-      {id:"opCost",l:L("Стоимость оператора в месяц, сум (зарплата, налоги, рабочее место)","Operatorning oylik narxi, so'm (ish haqi, soliqlar, ish joyi)"),v:7000000,s:500000}
-    ],
-    assume:[
-      {id:"share",l:L("Доля звонков, которую берёт робот, %","Robot oladigan qo'ng'iroqlar ulushi, %"),v:70,s:5},
-      {id:"uplift",l:L("Прирост конверсии в продажу, п.п.","Sotuvga konversiya o'sishi, f.p."),v:1.5,s:0.5},
-      {id:"price",l:L("Стоимость Sodora AI за контакт, сум [заглушка]","Sodora AI narxi, bir kontakt uchun, so'm [vaqtinchalik]"),v:2000,s:500}
-    ],
-    compute:v=>{const sav=v.operators*v.opCost*v.share/100,subs=v.contacts*v.uplift/100,rev=subs*v.subPrice*v.lifetime,cost=v.contacts*v.price,tot=sav+rev-cost;
-      return [{l:L("Экономия на операторах","Operatorlarda tejash"),val:sav},{l:L("Дополнительных подписок","Qo'shimcha obunalar"),val:subs,n:true},{l:L("Их выручка за срок подписки","Obuna davomida ularning tushumi"),val:rev},{l:L("Стоимость Sodora AI","Sodora AI narxi"),val:-cost},{l:L("Эффект в месяц","Oylik samara"),val:tot,tot:true},{l:L("Эффект в год","Yillik samara"),val:tot*12}];}
-  },
   payRes:{t:L("За результат","Natija uchun"),d:L("Оплата за каждую оформленную подписку","Har bir rasmiylashtirilgan obuna uchun to'lov")},
-  intExtra:L("Биллинг и платформы подписок [уточнить список]","Billing va obuna platformalari [ro'yxatni aniqlashtirish]"),
+  intExtra:{t:L("Биллинг","Billing"),d:L("Статусы подписок и платежей [уточнить список]","Obuna va to'lov holatlari [ro'yxatni aniqlashtirish]")},
   secExtra:L("Учёт согласий на связь и отказов от звонков","Aloqaga roziliklar va qo'ng'iroqlardan voz kechishlarni hisobga olish"),
   faq:{q:L("Не будет ли это выглядеть как спам?","Bu spamdek ko'rinmaydimi?"),a:L("Звоним только вашим клиентам и лидам, которые дали согласие на связь, соблюдаем частоту и сразу учитываем отказ от звонков.","Faqat aloqaga rozilik bergan mijozlaringiz va lidlaringizga qo'ng'iroq qilamiz, chastotaga rioya qilamiz va qo'ng'iroqlardan voz kechishni darhol hisobga olamiz.")}
 }};
@@ -726,24 +649,20 @@ sales:{
 /* ---------- annotations (internal, RU only) ---------- */
 const ANNO={
   hero:{n:1,name:"Первый экран",note:"За 5 секунд объяснить, что это и зачем. Главная кнопка «Позвонить мне» ведёт во вкладку демо-звонка. В плеере — самая сильная запись. Цифры и логотипы заполнить фактическими."},
-  problem:{n:2,name:"Проблема в деньгах",note:"Перевести боль в деньги. Одна цифра на карточку. Таблица сравнивает стоимость успешного контакта, а не минуты. Подробный расчёт — в блоке 10."},
-  demo:{n:3,name:"Демо-центр",note:"Ядро страницы, три вкладки. Каждое действие логируется (кнопка «События аналитики» вверху). Номер из демо-звонка подставляется в форму заявки. Защита: SMS-код, капча, 2 звонка в сутки на номер, 300 символов и модерация в синтезе. Записи и голоса — заглушки."},
+  problem:{n:2,name:"Проблема в деньгах",note:"Перевести боль в деньги. Одна цифра на карточку. Таблица сравнивает стоимость успешного контакта, а не минуты."},
+  demo:{n:3,name:"Демо-центр",note:"Ядро страницы, три вкладки. Каждое действие логируется (кнопка «События аналитики» вверху). Номер из демо-звонка подставляется в форму заявки. Защита звонка: SMS-код, капча, 2 звонка в сутки на номер. Защита распознавания и синтеза: 5 запросов в час на пользователя, капча с 3-го запроса, до 30 секунд аудио и 300 символов текста. Записи и голоса — заглушки."},
   scenarios:{n:4,name:"Сценарии",note:"Каждая карточка связана с записью в демо (кнопка «Послушать»). Схема ниже показывает, куда уходит результат звонка."},
-  hybrid:{n:5,name:"Робот + операторы",note:"Снимает возражения «не хотим увольнять людей» и «робот не справится». Доли [N]% — из реальных кампаний."},
-  backoffice:{n:6,name:"Бэк-офис и анализ 100% звонков",note:"Нужны реальные скриншоты бэк-офиса. Метрики на дашборде разные для коллекшена и продаж — показать именно их."},
-  why:{n:7,name:"Почему Sodora AI",note:"Ключевые отличия: язык, масштаб, экспертиза, голос бренда, платформа. В таблице сравнения конкурентов не называем."},
-  bench:{n:8,name:"Открытый бенчмарк",note:"TODO: прогнать все модели на одном тестовом наборе телефонной речи (8 кГц) и опубликовать методику. Кандидаты — в таблице; проверить, кто реально поддерживает узбекский."},
-  cases:{n:9,name:"Кейсы и отзывы",note:"3 кейса на продукт: задача → решение → результат в цифрах. Под NDA — обезличить. Нужны разрешения на логотипы и цитату."},
-  calc:{n:10,name:"Калькулятор и модель оплаты",note:"Жёлтые коэффициенты и цена — заглушки, заменить данными пилотов. «Отправить расчёт в Telegram» — ещё одна точка сбора контактов."},
-  pilot:{n:11,name:"Тестирование на ваших данных",note:"Главная форма сбора лидов. Заявка уходит в CRM и уведомлением в Telegram-чат продаж вместе с UTM и историей демо-событий сессии. PDF для руководства отправляется в Telegram или на почту."},
-  integr:{n:12,name:"Интеграции и безопасность",note:"Для ИТ и службы безопасности. Списки — фактические; формулировку про закон согласовать с юристами."},
-  faq:{n:13,name:"Частые вопросы",note:"Закрывает возражения. Третий вопрос свой у каждого продукта."},
-  footer:{n:14,name:"Финальный призыв и подвал",note:"Перекрёстная ссылка на второе решение и продукты платформы. Плавающая кнопка Telegram видна на всех экранах."}
+  backoffice:{n:5,name:"Бэк-офис и анализ 100% звонков",note:"Нужны реальные скриншоты бэк-офиса. Метрики на дашборде разные для коллекшена и продаж — показать именно их."},
+  why:{n:6,name:"Почему Sodora AI",note:"Ключевые отличия: язык, живой диалог, масштаб, экспертиза, голос бренда, платформа."},
+  cases:{n:7,name:"Кейсы и отзывы",note:"3 кейса на продукт: задача → решение → результат в цифрах. Под NDA — обезличить. Нужны разрешения на логотипы и цитату."},
+  integr:{n:8,name:"Интеграции",note:"Показываем, что умеем подключаться к системам клиента, но не обещаем конкретную схему. Перевод на операторов, размещение (облако Sodora или контур клиента) и состав интеграций обсуждаются на старте."},
+  pricing:{n:9,name:"Стоимость",note:"Только модели оплаты, без цифр. Кнопка ведёт к форме заявки."},
+  pilot:{n:10,name:"Тестирование на ваших данных",note:"Главная форма сбора лидов. Заявка уходит в CRM и уведомлением в Telegram-чат продаж вместе с UTM и историей демо-событий сессии. PDF для руководства отправляется в Telegram или на почту."},
+  faq:{n:11,name:"Частые вопросы",note:"Закрывает возражения. Третий вопрос свой у каждого продукта."},
+  footer:{n:12,name:"Финальный призыв и подвал",note:"Перекрёстная ссылка на второе решение и продукты платформы. Плавающая кнопка Telegram видна на всех экранах."}
 };
 
 /* ---------- helpers ---------- */
-const nf=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0});
-const money=x=>(x<0?"−":"")+nf.format(Math.abs(Math.round(x)))+" "+t(UI.sum);
 function sec(id,inner,cls){const a=ANNO[id];return `<section class="blk ${cls||""}" id="b-${id}"><div class="wrap"><div class="anno"><span class="anno-n">Блок ${a.n} · ${a.name}</span><span class="anno-t">${a.note}</span></div>${inner}</div></section>`;}
 function player(r,place){return `<div class="player" data-id="${r.id}"><button class="play" data-act="play" data-id="${r.id}" data-place="${place}" aria-label="${esc(t(UI.play))}">▶</button><div class="wave"><i></i></div><span class="dur">${r.dur}</span><span class="lang">${langLabel(r.lang)}</span></div>`;}
 function fb(src){return `<div class="fb" data-src="${src}"><span class="fb-q">${t(UI.fb_q)}</span><button class="btn sm" data-act="fb-rate" data-v="up" aria-pressed="false">${t(UI.fb_up)}</button><button class="btn sm" data-act="fb-rate" data-v="down" aria-pressed="false">${t(UI.fb_down)}</button><div class="fb-more" hidden><textarea rows="2" id="fb-${src}" placeholder="${esc(t(UI.fb_ph))}"></textarea><button class="btn sm" data-act="fb-send">${t(UI.fb_send)}</button></div><p class="fb-ok" hidden>${t(UI.fb_ok)}</p></div>`;}
@@ -765,7 +684,7 @@ function renderHeader(){document.getElementById("site-h").innerHTML=`<div class=
 /* ---------- blocks ---------- */
 function hero(p){const r=p.recordings.find(x=>x.id===p.heroRec);return sec("hero",`<div class="hero"><div class="stack"><span class="eyebrow">${h(p.eyebrow)}</span><h1>${h(p.h1)}</h1><p class="lead">${h(p.sub)}</p><div class="row"><button class="btn pri" data-act="go-call" data-cta="hero_call">${t(UI.cta_call)}</button><button class="btn" data-act="go-listen" data-cta="hero_listen">${t(UI.cta_listen)}</button></div><p class="small muted">${t(UI.hero_note)}</p></div><div class="box hero-demo stack"><span class="label">${t(UI.example)}</span><h3>${h(r.title)}</h3>${player(r,"hero")}<p class="small muted">${h(r.result)}</p><button class="link" data-act="go-listen" data-cta="hero_all_recs">${t(UI.all_recs)} →</button></div></div><div class="trust"><div class="grid g4">${SH.trust.map(s=>`<div class="stat"><b>${h(s.v)}</b><span>${t(s.l)}</span></div>`).join("")}</div><div class="logos"><span class="label">${t(UI.trusted)}</span><div class="logo-row">${Array.from({length:6},()=>`<div class="imgph logo">${t(UI.logo)}</div>`).join("")}</div></div></div>`,"hero-sec");}
 
-function problem(p){const pr=p.problem;return sec("problem",`<div class="stack hd"><h2>${h(pr.title)}</h2><p class="lead">${h(pr.lead)}</p></div><div class="grid g3">${pr.pains.map(x=>`<div class="box stack"><h3>${h(x.t)}</h3><p class="muted">${h(x.d)}</p><p class="metric">${h(x.m)}</p></div>`).join("")}</div><h3 class="sub">${t(UI.vs_title)}</h3><div class="tbl-wrap" style="margin-top:12px"><table class="cmp"><thead><tr><th></th><th>${t(UI.ops)}</th><th>Sodora AI</th></tr></thead><tbody>${SH.compare.map(r=>`<tr><th>${h(r[0])}</th><td>${h(r[1])}</td><td><b>${h(r[2])}</b></td></tr>`).join("")}</tbody></table></div><button class="link" data-act="to" data-v="b-calc" data-cta="problem_to_calc">${t(UI.to_calc)} ↓</button>`);}
+function problem(p){const pr=p.problem;return sec("problem",`<div class="stack hd"><h2>${h(pr.title)}</h2><p class="lead">${h(pr.lead)}</p></div><div class="grid g3">${pr.pains.map(x=>`<div class="box stack"><h3>${h(x.t)}</h3><p class="muted">${h(x.d)}</p><p class="metric">${h(x.m)}</p></div>`).join("")}</div><h3 class="sub">${t(UI.vs_title)}</h3><div class="tbl-wrap" style="margin-top:12px"><table class="cmp"><thead><tr><th></th><th>${t(UI.ops)}</th><th>Sodora AI</th></tr></thead><tbody>${SH.compare.map(r=>`<tr><th>${h(r[0])}</th><td>${h(r[1])}</td><td><b>${h(r[2])}</b></td></tr>`).join("")}</tbody></table></div>`);}
 
 function demo(p){return sec("demo",`<div class="stack hd"><h2>${t(UI.demo_title)}</h2><p class="lead">${t(UI.demo_lead)}</p></div><div id="demo-body">${demoBody(p)}</div>`,"blk-hl");}
 function demoBody(p){const tabs=[["listen",UI.tab_listen],["call",UI.tab_call],["voice",UI.tab_voice]];return `<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${S.tab===k}" data-act="tab" data-v="${k}">${t(l)}</button>`).join("")}</div><div role="tabpanel">${S.tab==="listen"?demoListen(p):S.tab==="call"?demoCall(p):demoVoice(p)}</div>`;}
@@ -788,29 +707,25 @@ function demoCall(p){
   return `<div class="grid g2"><form class="box stack" data-form="call" novalidate><div class="fld"><label class="req" for="call-phone">${t(UI.f_phone)}</label><input id="call-phone" name="phone" type="tel" inputmode="tel" data-phone placeholder="+998 90 123 45 67" value="${esc(c.phone||"")}" autocomplete="tel"></div><div class="fld"><label for="call-name">${t(UI.f_callname)}</label><input id="call-name" name="name" type="text" placeholder="${esc(t(UI.f_callname_ph))}" value="${esc(c.name||"")}"></div><div class="fld"><label for="call-scn">${t(UI.f_scn)}</label><select id="call-scn" name="scenario">${p.callScn.map((s,i)=>`<option value="${i}">${esc(t(s))}</option>`).join("")}</select></div><fieldset class="fld"><legend>${t(UI.f_lang)}</legend><div class="row"><label class="chk"><input type="radio" name="lang" value="uz" checked> ${t(UI.uz)}</label><label class="chk"><input type="radio" name="lang" value="ru"> ${t(UI.ru)}</label></div></fieldset><div class="imgph captcha">${t(UI.captcha)}</div><label class="chk"><input type="checkbox" name="consent" id="call-consent"> <span>${h(UI.consent)}</span></label><p class="err" aria-live="polite"></p><button class="btn pri" type="submit">${t(UI.get_code)}</button><p class="small muted">${t(UI.call_limit)}</p></form><div class="stack">${role}<div class="box stack"><span class="label">${t(UI.how_title)}</span><ol class="steps-sm">${UI.how_steps.map(s=>`<li>${t(s)}</li>`).join("")}</ol></div></div></div>`;
 }
 
+function spend(tool){if(S.quota.left<=0){track("demo_limit_reached",{tool});renderDemo();return false;}S.quota.left--;if(!S.quota.left)track("demo_limit_reached",{tool});return true;}
+function quotaBar(){const q=S.quota,used=q.max-q.left;if(!q.left)return `<div class="quota over" role="status"><span>${t(UI.quota_over)}</span><button class="btn sm pri" data-act="to" data-v="b-pilot" data-cta="quota_to_pilot">${t(UI.quota_cta)}</button></div>`;return `<div class="quota"><span>${t(UI.quota)}: <b>${q.left} / ${q.max}</b></span><span class="small muted">${t(UI.quota_note)}</span>${used>=2?`<div class="imgph">${t(UI.captcha)}</div>`:""}</div>`;}
 function demoVoice(p){
   const a=S.asr,v=S.tts,txt=v.text??p.tts[v.lang],res=a.state==="done"?(a.lang==="ru"?p.asr.ru:p.asr.uz):null;
   const asrOut=a.state==="proc"?`<p class="muted">${t(UI.processing)}</p>`:res?`<span class="label">${t(UI.asr_raw)}</span><p>${esc(res.raw)}</p><span class="label">${t(UI.asr_norm)}</span><p><b>${esc(res.norm)}</b></p><p class="small muted">${h(res.meta)}</p>`:`<p class="muted">${t(UI.asr_empty)}</p>`;
   const ttsOut=v.state==="proc"?`<p class="muted">${t(UI.processing)}</p>`:v.state==="done"?player({id:"tts",dur:"0:07",lang:v.lang==="ru"?"ru":"uz"},"tts"):`<p class="muted">${t(UI.tts_empty)}</p>`;
-  return `<div class="grid g2"><div class="box stack"><h3>${t(UI.asr_title)}</h3><p class="muted">${t(UI.asr_lead)}</p><div class="fld"><label for="asr-lang">${t(UI.f_lang_short)}</label><select id="asr-lang">${[["auto",UI.auto],["uz",UI.uz],["ru",UI.ru]].map(([k,l])=>`<option value="${k}" ${a.lang===k?"selected":""}>${esc(t(l))}</option>`).join("")}</select></div><div class="row">${a.state==="rec"?`<button class="btn pri" data-act="asr-stop">■ ${t(UI.asr_stop)}</button><span class="pulse">${t(UI.asr_listening)}</span>`:`<button class="btn pri" data-act="asr-start" ${a.state==="proc"?"disabled":""}>● ${t(UI.asr_start)}</button>`}<label class="btn"><input type="file" id="asr-file" accept="audio/*" hidden>${t(UI.asr_file)}</label></div><div><span class="label">${t(UI.try_this)}</span><ul class="chips">${SH.asrHints.map(x=>`<li>${h(x)}</li>`).join("")}</ul></div><div class="out" aria-live="polite">${asrOut}</div>${a.state==="done"?fb("asr"):""}<p class="anno-inline">В рабочей версии: микрофон по HTTPS и потоковое распознавание Sodora ASR. В прототипе результат имитируется.</p></div><div class="box stack"><h3>${t(UI.tts_title)}</h3><p class="muted">${t(UI.tts_lead)}</p><div class="grid g2s"><div class="fld"><label for="tts-lang">${t(UI.f_lang_short)}</label><select id="tts-lang">${[["uz-lat",UI.uz_lat],["uz-cyr",UI.uz_cyr],["ru",UI.ru]].map(([k,l])=>`<option value="${k}" ${v.lang===k?"selected":""}>${esc(t(l))}</option>`).join("")}</select></div><div class="fld"><label for="tts-voice">${t(UI.voice)}</label><select id="tts-voice">${SH.voices.map(o=>`<option value="${o.id}" ${v.voice===o.id?"selected":""}>${esc(t(o.l))}</option>`).join("")}<option disabled>${esc(t(UI.brand_voice_opt))}</option></select></div></div><div class="fld"><label for="tts-text">${t(UI.tts_text)}</label><textarea id="tts-text" rows="4" maxlength="300">${esc(txt)}</textarea><span class="small muted right"><span id="tts-count">${txt.length}</span> / 300</span></div><div class="row"><button class="btn pri" data-act="tts-go" ${v.state==="proc"?"disabled":""}>${t(UI.tts_go)}</button></div><div class="out" aria-live="polite">${ttsOut}</div>${v.state==="done"?fb("tts"):""}<p class="anno-inline">Лимит 300 символов, модерация текста и капча защищают от злоупотреблений. Названия голосов — заглушки.</p><button class="link" data-act="to" data-v="b-why" data-cta="tts_brand_voice">${t(UI.brand_voice_link)} →</button></div></div>`;
+  const off=!S.quota.left;
+  return `${quotaBar()}<div class="grid g2"><div class="box stack"><h3>${t(UI.asr_title)}</h3><p class="muted">${t(UI.asr_lead)}</p><div class="fld"><label for="asr-lang">${t(UI.f_lang_short)}</label><select id="asr-lang">${[["auto",UI.auto],["uz",UI.uz],["ru",UI.ru]].map(([k,l])=>`<option value="${k}" ${a.lang===k?"selected":""}>${esc(t(l))}</option>`).join("")}</select></div><div class="row">${a.state==="rec"?`<button class="btn pri" data-act="asr-stop">■ ${t(UI.asr_stop)}</button><span class="pulse">${t(UI.asr_listening)}</span>`:`<button class="btn pri" data-act="asr-start" ${a.state==="proc"||off?"disabled":""}>● ${t(UI.asr_start)}</button>`}<label class="btn"${off?' aria-disabled="true"':""}><input type="file" id="asr-file" accept="audio/*" hidden ${off?"disabled":""}>${t(UI.asr_file)}</label></div><div><span class="label">${t(UI.try_this)}</span><ul class="chips">${SH.asrHints.map(x=>`<li>${h(x)}</li>`).join("")}</ul></div><div class="out" aria-live="polite">${asrOut}</div>${a.state==="done"?fb("asr"):""}<p class="anno-inline">В рабочей версии: микрофон по HTTPS и потоковое распознавание Sodora ASR. В прототипе результат имитируется.</p></div><div class="box stack"><h3>${t(UI.tts_title)}</h3><p class="muted">${t(UI.tts_lead)}</p><div class="grid g2s"><div class="fld"><label for="tts-lang">${t(UI.f_lang_short)}</label><select id="tts-lang">${[["uz-lat",UI.uz_lat],["uz-cyr",UI.uz_cyr],["ru",UI.ru]].map(([k,l])=>`<option value="${k}" ${v.lang===k?"selected":""}>${esc(t(l))}</option>`).join("")}</select></div><div class="fld"><label for="tts-voice">${t(UI.voice)}</label><select id="tts-voice">${SH.voices.map(o=>`<option value="${o.id}" ${v.voice===o.id?"selected":""}>${esc(t(o.l))}</option>`).join("")}<option disabled>${esc(t(UI.brand_voice_opt))}</option></select></div></div><div class="fld"><label for="tts-text">${t(UI.tts_text)}</label><textarea id="tts-text" rows="4" maxlength="300">${esc(txt)}</textarea><span class="small muted right"><span id="tts-count">${txt.length}</span> / 300</span></div><div class="row"><button class="btn pri" data-act="tts-go" ${v.state==="proc"||off?"disabled":""}>${t(UI.tts_go)}</button></div><div class="out" aria-live="polite">${ttsOut}</div>${v.state==="done"?fb("tts"):""}<p class="anno-inline">Лимит 300 символов, модерация текста и капча защищают от злоупотреблений. Названия голосов — заглушки.</p><button class="link" data-act="to" data-v="b-why" data-cta="tts_brand_voice">${t(UI.brand_voice_link)} →</button></div></div>`;
 }
 
 function scenarios(p){return sec("scenarios",`<div class="stack hd"><h2>${h(p.scn.title)}</h2></div><div class="grid g3">${p.scn.items.map((x,i)=>`<div class="box stack scn"><h3>${h(x.t)}</h3><dl class="kv"><dt>${t(UI.when)}</dt><dd>${h(x.when)}</dd><dt>${t(UI.does)}</dt><dd>${h(x.does)}</dd><dt>${t(UI.result)}</dt><dd><b>${h(x.res)}</b></dd></dl>${x.rec?`<button class="btn sm" data-act="scn-listen" data-id="${x.rec}" data-scn="${p.key}-${i+1}">▶ ${t(UI.listen)}</button>`:`<span class="small muted">${h(UI.rec_soon)}</span>`}</div>`).join("")}</div><h3 class="sub">${t(UI.flow_title)}</h3><div class="flow" style="margin-top:12px">${SH.flow.map(f=>`<div class="box fstep"><span class="label">${t(f.t)}</span><p>${t(f.d)}</p></div><span class="arr" aria-hidden="true">→</span>`).join("")}<div class="box fstep fout"><span class="label">${t(UI.flow_out)}</span><ul>${p.flowOut.map(o=>`<li>${h(o)}</li>`).join("")}</ul></div></div>`);}
 
-function hybrid(p){const y=SH.hyb;return sec("hybrid",`<div class="grid g2"><div class="stack"><h2>${t(y.title)}</h2><p class="lead">${t(y.lead)}</p><ul class="ticks">${[y.points[0],p.hybRule,y.points[1],y.points[2]].map(x=>`<li>${h(x)}</li>`).join("")}</ul></div><div class="hyb-diag"><div class="box">${t(y.d1)}</div><span class="arr" aria-hidden="true">↓</span><div class="box"><b>Sodora AI</b></div><span class="arr" aria-hidden="true">↓</span><div class="hyb-split"><div class="box"><b class="ph">[N]%</b><span>${t(y.d3)}</span></div><div class="box"><b class="ph">[N]%</b><span>${t(y.d4)}</span></div></div></div></div>`);}
-
 function backoffice(p){const b=SH.bo;return sec("backoffice",`<div class="stack hd"><h2>${t(b.title)}</h2><p class="lead">${t(b.lead)}</p></div><div class="bo"><div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>${t(b.s1)}</span></div><div class="shot-body"><div class="shot-side">${"<span></span>".repeat(6)}</div><div class="shot-main stack"><div class="grid kpis">${p.kpis.map(k=>`<div class="kpi"><small>${t(k)}</small><b class="ph">[N]</b></div>`).join("")}</div><div class="imgph chart">${t(b.chart)}</div><div class="rows">${"<span></span>".repeat(4)}</div></div></div><p class="cap">${h(UI.screenshot_ph)}</p></div><div class="stack">${b.others.map(o=>`<div class="box row nowrap"><div class="imgph thumb">${t(UI.screenshot)}</div><div class="stack tight"><h3>${t(o.t)}</h3><p class="small muted">${t(o.d)}</p></div></div>`).join("")}</div></div><ul class="ticks cols">${b.features.map(f=>`<li>${t(f)}</li>`).join("")}</ul>`);}
 
-function why(p){const cards=[SH.why[0],SH.why[1],SH.why[2],p.expertise,SH.why[3],SH.why[4]];return sec("why",`<div class="stack hd"><h2>${t(UI.why_title)}</h2></div><div class="grid g3">${cards.map(c=>`<div class="box stack"><h3>${t(c.t)}</h3><p class="muted">${h(c.d)}</p></div>`).join("")}</div><h3 class="sub">${t(UI.alt_title)}</h3><div class="tbl-wrap" style="margin-top:12px"><table class="cmp cmp4"><thead><tr><th></th><th>Sodora AI</th><th>${t(UI.alt_foreign)}</th><th>${t(UI.alt_ivr)}</th></tr></thead><tbody>${SH.alt.map(r=>`<tr><th>${t(r[0])}</th><td><b>${h(r[1])}</b></td><td>${h(r[2])}</td><td>${h(r[3])}</td></tr>`).join("")}</tbody></table></div>`);}
-
-function bench(){const b=SH.bench;return sec("bench",`<div class="stack hd"><h2>${t(b.title)}</h2><p class="lead">${t(b.lead)}</p></div><div class="tbl-wrap"><table class="cmp bench"><thead><tr>${b.cols.map(c=>`<th>${t(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r,i)=>`<tr class="${i===0?"own":""}"><th>${h(r)}</th>${b.cols.slice(1).map(()=>`<td>${i===0?'<span class="ph">[N]</span>':'<span class="ph">[собрать]</span>'}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="stack" style="margin-top:14px"><p class="small muted">${t(b.expl)}</p><p class="small muted">${h(b.meth)}</p><div class="row"><button class="btn" data-act="pdf" data-place="benchmark">${t(b.btn)}</button></div></div>`);}
+function why(p){const cards=[SH.why[0],SH.why[1],SH.why[2],p.expertise,SH.why[3],SH.why[4]];return sec("why",`<div class="stack hd"><h2>${t(UI.why_title)}</h2></div><div class="grid g3">${cards.map(c=>`<div class="box stack"><h3>${t(c.t)}</h3><p class="muted">${h(c.d)}</p></div>`).join("")}</div>`);}
 
 function cases(p){return sec("cases",`<div class="stack hd"><h2>${t(UI.cases_title)}</h2></div><div class="grid g3">${p.cases.map(c=>`<div class="box stack"><div class="imgph logo">${t(UI.logo)}</div><h3>${h(c.who)}</h3><dl class="kv"><dt>${t(UI.task)}</dt><dd>${h(c.task)}</dd><dt>${t(UI.solution)}</dt><dd>${h(c.sol)}</dd></dl><div class="res">${c.res.map(r=>`<span class="big">${h(r)}</span>`).join("")}</div></div>`).join("")}</div><blockquote class="box quote"><p>${h(UI.quote)}</p><footer class="row"><div class="imgph avatar">${t(UI.photo)}</div><span>${h(UI.quote_by)}</span></footer></blockquote>`);}
 
-function calcVals(p){const v={};[...p.calc.inputs,...p.calc.assume].forEach(f=>{v[f.id]=S.calc[p.key][f.id]??f.v});return v;}
-function calcOut(p){return `<dl class="calc-dl">${p.calc.compute(calcVals(p)).map(r=>`<div class="${r.tot?"tot":""}"><dt>${t(r.l)}</dt><dd>${r.n?nf.format(Math.round(r.val)):money(r.val)}</dd></div>`).join("")}</dl>`;}
-function calcFld(p,f){return `<div class="fld"><label for="calc-${f.id}">${h(f.l)}</label><input type="number" id="calc-${f.id}" data-calc="${f.id}" value="${S.calc[p.key][f.id]??f.v}" min="0" step="${f.s||1}" inputmode="decimal"></div>`;}
-function calc(p){return sec("calc",`<div class="stack hd"><h2>${t(UI.calc_title)}</h2><p class="lead">${t(UI.calc_lead)}</p></div><div class="grid g2"><div class="box stack">${p.calc.inputs.map(f=>calcFld(p,f)).join("")}<div class="assume stack"><span class="label">${t(UI.assume)}</span>${p.calc.assume.map(f=>calcFld(p,f)).join("")}</div></div><div class="box stack" style="align-self:start"><span class="label">${t(UI.calc_res)}</span><div id="calc-out">${calcOut(p)}</div><button class="btn pri" data-act="to" data-v="b-pilot" data-cta="calc_to_pilot">${t(UI.calc_cta)}</button><button class="btn" data-act="calc-send">${t(UI.calc_send)}</button></div></div><h3 class="sub">${t(UI.pay_title)}</h3><div class="grid g3" style="margin-top:12px">${[...SH.pay,p.payRes].map(x=>`<div class="box stack"><h3>${t(x.t)}</h3><p class="muted">${t(x.d)}</p></div>`).join("")}</div><p class="small muted" style="margin-top:10px">${t(UI.pay_note)}</p>`);}
+function pricing(p){return sec("pricing",`<div class="stack hd"><h2>${t(UI.pay_title)}</h2><p class="lead">${t(UI.pay_lead)}</p></div><div class="grid g3">${[...SH.pay,p.payRes].map(x=>`<div class="box stack"><h3>${t(x.t)}</h3><p class="muted">${t(x.d)}</p></div>`).join("")}</div><div class="row" style="margin-top:16px"><button class="btn pri" data-act="to" data-v="b-pilot" data-cta="pricing_to_pilot">${t(UI.pay_cta)}</button><span class="small muted">${t(UI.pay_note)}</span></div>`);}
 
 function pilotForm(){
   if(S.leadSent)return `<div class="box stack thanks"><h3>${h(UI.thanks)}</h3><button class="btn" data-act="tg" data-place="lead_thanks">${t(UI.tg)}</button></div>`;
@@ -818,15 +733,15 @@ function pilotForm(){
 }
 function pilot(){return sec("pilot",`<div class="grid g2"><div class="stack"><h2>${t(UI.pilot_title)}</h2><p class="lead">${t(UI.pilot_lead)}</p><ol class="steps">${SH.pilotSteps.map(s=>`<li>${t(s)}</li>`).join("")}</ol><div class="box stack"><h3>${t(UI.pdf_title)}</h3><p class="small muted">${t(UI.pdf_d)}</p><div class="row"><button class="btn" data-act="pdf" data-place="pilot">${t(UI.pdf_btn)}</button></div></div><div class="box stack"><h3>${t(UI.msgr_title)}</h3><p class="small muted">Telegram: <span class="ph">@[аккаунт]</span></p><div class="row"><button class="btn" data-act="tg" data-place="pilot">${t(UI.tg)}</button></div></div></div><div id="pilot-box">${pilotForm()}</div></div>`);}
 
-function integr(p){return sec("integr",`<div class="stack hd"><h2>${t(UI.int_head)}</h2></div><div class="grid g2"><div class="box stack"><h3>${t(UI.int_title)}</h3><ul class="ticks">${[...SH.int,p.intExtra].map(x=>`<li>${h(x)}</li>`).join("")}</ul></div><div class="box stack"><h3>${t(UI.sec_title)}</h3><ul class="ticks">${[...SH.sec,p.secExtra].map(x=>`<li>${h(x)}</li>`).join("")}</ul></div></div>`);}
+function integr(p){return sec("integr",`<div class="stack hd"><h2>${t(UI.int_title)}</h2><p class="lead">${t(UI.int_lead)}</p></div><div class="grid g3">${[...SH.int,p.intExtra].map(x=>`<div class="box stack tight"><h3>${t(x.t)}</h3><p class="small muted">${h(x.d)}</p></div>`).join("")}</div><div class="box stack" style="margin-top:16px"><h3>${t(UI.sec_title)}</h3><ul class="ticks">${[...SH.sec,p.secExtra].map(x=>`<li>${h(x)}</li>`).join("")}</ul></div><div class="row" style="margin-top:16px"><button class="btn" data-act="to" data-v="b-pilot" data-cta="integr_to_pilot">${t(UI.int_cta)}</button></div>`);}
 
 function faq(p){const list=[SH.faq[0],SH.faq[1],p.faq,...SH.faq.slice(2)];return sec("faq",`<div class="stack hd"><h2>${t(UI.faq_title)}</h2></div><div class="faq">${list.map((f,i)=>`<details data-q="${i+1}"><summary>${t(f.q)}</summary><p>${h(f.a)}</p></details>`).join("")}</div>`);}
 
 function footer(p){const o=P[p.other];return sec("footer",`<div class="stack" style="gap:16px"><div class="box final"><div class="stack tight"><h2>${t(UI.final_title)}</h2><p class="muted">${t(UI.final_d)}</p></div><div class="row"><button class="btn pri" data-act="to" data-v="b-pilot" data-cta="footer_pilot">${t(UI.final_cta)}</button><button class="btn" data-act="tg" data-place="footer">${t(UI.tg)}</button></div></div><a class="box cross" href="#${o.key}"><span class="label">${t(UI.other_solution)}</span><b>${t(o.name)}: ${t(o.short)} →</b></a><div class="grid g4 fcols"><div><h3>${t(UI.f_solutions)}</h3><ul><li><a href="#collection">${t(UI.nav_collection)}</a></li><li><a href="#sales">${t(UI.nav_sales)}</a></li></ul></div><div><h3>${t(UI.f_platform)}</h3><ul>${SH.platform.map(x=>`<li>${h(x)}</li>`).join("")}</ul></div><div><h3>${t(UI.f_company_col)}</h3><ul><li>${t(UI.about)}</li><li>${t(UI.nav_cases)}</li><li>${t(UI.privacy)}</li></ul></div><div><h3>${t(UI.f_contacts)}</h3><ul><li>Telegram: <span class="ph">@[аккаунт]</span></li><li><span class="ph">[+998 XX XXX XX XX]</span></li><li><span class="ph">[email]</span></li></ul></div></div><p class="small muted">© 2026 Sodora AI</p></div>`,"foot");}
 
 /* ---------- spec page ---------- */
-const DIFF={hero:"Заголовок, подзаголовок, запись в плеере",problem:"Боли и цифры",demo:"Записи, сценарии и «роль» для звонка, тексты для синтеза",scenarios:"Полностью: стадии просрочки и цикл подписки, исходы звонка",hybrid:"Правила перевода на человека",backoffice:"Метрики на дашборде",why:"Карточка экспертизы",bench:"Общий блок",cases:"Полностью",calc:"Поля, формулы, модель оплаты за результат",pilot:"Общий блок",integr:"Банковские системы или биллинг; требования к взысканию или учёт согласий",faq:"Один вопрос: требования к взысканию или «не спам ли это»",footer:"Ссылка на второе решение"};
-const EVSPEC=[["page_view","открытие страницы","page, lang, utm, referrer"],["lang_switch","смена языка","from, to"],["cta_click","клик по кнопке-призыву","cta (hero_call, header_call, calc_to_pilot…)"],["demo_tab_open","переключение вкладки демо","tab"],["demo_play","запуск записи","recording_id, placement"],["demo_translation_toggle","перевод расшифровки","on"],["demo_call_code_requested","запрос SMS-кода — главный сигнал интереса","phone, name, scenario, call_lang"],["demo_call_verified","код подтверждён","phone"],["demo_call_completed","демо-звонок завершён","phone, scenario, duration_sec, result"],["asr_used","распознавание","asr_lang, source (mic / file)"],["tts_used","синтез","tts_lang, voice, chars"],["demo_feedback","оценка демо","source, rating, comment"],["scenario_listen","«Послушать» в карточке сценария","scenario_id, recording_id"],["calc_changed","изменение поля калькулятора","field, value"],["calc_send","«Отправить расчёт в Telegram»","inputs"],["lead_submitted","заявка на тестирование","name, company, role, phone, contact, volume, demo_phone"],["telegram_click","клик по Telegram","placement"],["presentation_request","запрос PDF для руководства","placement"],["faq_open","раскрытие вопроса","question"]];
+const DIFF={hero:"Заголовок, подзаголовок, запись в плеере",problem:"Боли и цифры",demo:"Записи, сценарии и «роль» для звонка, тексты для синтеза",scenarios:"Полностью: стадии просрочки и цикл подписки, исходы звонка",backoffice:"Метрики на дашборде",why:"Карточка экспертизы",cases:"Полностью",integr:"Банковские системы или биллинг; требования к взысканию или учёт согласий",pricing:"Оплата за результат: процент от возвращённого или за оформленную подписку",pilot:"Общий блок",faq:"Один вопрос: требования к взысканию или «не спам ли это»",footer:"Ссылка на второе решение"};
+const EVSPEC=[["page_view","открытие страницы","page, lang, utm, referrer"],["lang_switch","смена языка","from, to"],["cta_click","клик по кнопке-призыву","cta (hero_call, header_call, pricing_to_pilot…)"],["demo_tab_open","переключение вкладки демо","tab"],["demo_play","запуск записи","recording_id, placement"],["demo_translation_toggle","перевод расшифровки","on"],["demo_call_code_requested","запрос SMS-кода — главный сигнал интереса","phone, name, scenario, call_lang"],["demo_call_verified","код подтверждён","phone"],["demo_call_completed","демо-звонок завершён","phone, scenario, duration_sec, result"],["asr_used","распознавание","asr_lang, source (mic / file)"],["tts_used","синтез","tts_lang, voice, chars"],["demo_feedback","оценка демо","source, rating, comment"],["scenario_listen","«Послушать» в карточке сценария","scenario_id, recording_id"],["demo_limit_reached","исчерпан лимит запросов в распознавании и синтезе","tool"],["lead_submitted","заявка на тестирование","name, company, role, phone, contact, volume, demo_phone"],["telegram_click","клик по Telegram","placement"],["presentation_request","запрос PDF для руководства","placement"],["faq_open","раскрытие вопроса","question"]];
 function specPage(){
   const blocks=Object.keys(ANNO);
   return `<section class="blk hero-sec spec"><div class="wrap stack" style="gap:28px">
@@ -849,19 +764,18 @@ function specPage(){
     <li>Мгновенное уведомление в Telegram-чат отдела продаж: имя, номер, продукт, сценарий, язык, UTM.</li>
     <li>Согласие на обработку персональных данных сохраняется вместе с текстом согласия и временем.</li>
   </ul></div></div>
-  <div class="stack"><h2>5. Требования к демо</h2><div class="grid g2"><div class="box stack"><h3>Звонок на свой номер</h3><ul class="ticks"><li>SMS-код, капча, не больше 2 звонков в сутки на номер и [N] на IP</li><li>Только номера +998 [решить, пускать ли иностранные]</li><li>Вымышленные данные «роли»: сумма, тариф; имя берётся из формы</li><li>После звонка на экране расшифровка и итог «в CRM»</li></ul></div><div class="box stack"><h3>Распознавание и синтез</h3><ul class="ticks"><li>Микрофон по HTTPS, загрузка файла до 30 секунд, автоопределение языка</li><li>Синтез: до 300 символов, модерация текста, капча</li><li>Латиница и кириллица для узбекского</li><li>Всё работает с телефона</li></ul></div></div></div>
+  <div class="stack"><h2>5. Требования к демо</h2><div class="grid g2"><div class="box stack"><h3>Звонок на свой номер</h3><ul class="ticks"><li>SMS-код, капча, не больше 2 звонков в сутки на номер и [N] на IP</li><li>Только номера +998 [решить, пускать ли иностранные]</li><li>Вымышленные данные «роли»: сумма, тариф; имя берётся из формы</li><li>После звонка на экране расшифровка и итог «в CRM»</li></ul></div><div class="box stack"><h3>Распознавание и синтез</h3><ul class="ticks"><li>Общий лимит: 5 запросов в час и [N] в сутки на пользователя и на IP; при исчерпании предлагаем оставить заявку</li><li>Капча с 3-го запроса</li><li>Аудио до 30 секунд, текст до 300 символов, модерация текста</li><li>Ограничение частоты запросов на сервере и отдельные мощности под демо с потолком нагрузки, чтобы атака на демо не задела рабочих клиентов</li><li>Микрофон по HTTPS, автоопределение языка, латиница и кириллица для узбекского</li><li>Всё работает с телефона</li></ul></div></div></div>
   <div class="stack"><h2>6. Что собрать для наполнения</h2><div class="box"><ul class="todo">
     <li>Цифры для полосы доверия: звонков в месяц, клиентов, точность, линии</li>
     <li>Цифры болей и сравнения «операторы и Sodora AI» по каждому продукту</li>
     <li>6 записей на продукт: узбекский, русский, смешанная речь, минимум 3 сложных случая</li>
     <li>Расшифровки с переводом и итог «в CRM» для каждой записи</li>
     <li>Сценарии и «роль» для демо-звонка под каждый продукт</li>
-    <li>Бенчмарк: Sodora и другие модели на одном наборе телефонной речи</li>
     <li>Скриншоты бэк-офиса: дашборд, звонки, анализ, настройка кампании</li>
     <li>3 кейса на продукт с цифрами, цитата, разрешения на логотипы</li>
-    <li>Коэффициенты калькулятора по результатам пилотов</li>
     <li>Модель оплаты и что можно показать публично</li>
-    <li>Список интеграций и продуктов платформы</li>
+    <li>Список интеграций, которые готовы обсуждать, и продуктов платформы</li>
+    <li>Решение по размещению: облако Sodora или контур клиента</li>
     <li>Юридические тексты: согласие на звонок и запись, политика ПД</li>
     <li>Telegram-аккаунт или бот, телефон, email</li>
     <li>PDF-презентация для руководства</li>
@@ -878,7 +792,7 @@ function render(){
   const app=document.getElementById("app");
   if(S.page==="spec"){app.innerHTML=specPage();return;}
   const p=P[S.page];
-  app.innerHTML=[hero(p),problem(p),demo(p),scenarios(p),hybrid(p),backoffice(p),why(p),bench(),cases(p),calc(p),pilot(),integr(p),faq(p),footer(p)].join("");
+  app.innerHTML=[hero(p),problem(p),demo(p),scenarios(p),backoffice(p),why(p),cases(p),integr(p),pricing(p),pilot(),faq(p),footer(p)].join("");
 }
 function route(){const k=location.hash.replace("#","");const next=["collection","sales","spec"].includes(k)?k:"collection";if(next!==S.page){S.page=next;S.call={step:"form"};S.asr={state:"idle",lang:"auto"};S.tts={state:"idle",lang:"uz-lat",voice:"dilnoza",text:null};S.leadSent=null;S.tab="listen";}S.menu=false;}
 function setLang(v){if(v===S.lang)return;const from=S.lang,y=window.scrollY;S.lang=v;save();render();window.scrollTo(0,y);track("lang_switch",{from,to:v});}
@@ -906,11 +820,10 @@ document.addEventListener("click",e=>{
     case "call-back":S.call.step="form";renderDemo();break;
     case "call-again":S.call={step:"form",phone:S.call.phone,name:S.call.name};renderDemo();break;
     case "asr-start":S.asr.state="rec";renderDemo();break;
-    case "asr-stop":S.asr.state="proc";renderDemo();setTimeout(()=>{S.asr.state="done";track("asr_used",{asr_lang:S.asr.lang,source:"mic"});if(S.tab==="voice")renderDemo();},900);break;
-    case "tts-go":{const ta=document.getElementById("tts-text");S.tts.text=ta?ta.value:S.tts.text;S.tts.state="proc";renderDemo();setTimeout(()=>{S.tts.state="done";track("tts_used",{tts_lang:S.tts.lang,voice:S.tts.voice,chars:(S.tts.text??p.tts[S.tts.lang]).length});if(S.tab==="voice")renderDemo();},800);break;}
+    case "asr-stop":if(!spend("asr")){S.asr.state="idle";renderDemo();break;}S.asr.state="proc";renderDemo();setTimeout(()=>{S.asr.state="done";track("asr_used",{asr_lang:S.asr.lang,source:"mic"});if(S.tab==="voice")renderDemo();},900);break;
+    case "tts-go":{const ta=document.getElementById("tts-text");S.tts.text=ta?ta.value:S.tts.text;if(!spend("tts"))break;S.tts.state="proc";renderDemo();setTimeout(()=>{S.tts.state="done";track("tts_used",{tts_lang:S.tts.lang,voice:S.tts.voice,chars:(S.tts.text??p.tts[S.tts.lang]).length});if(S.tab==="voice")renderDemo();},800);break;}
     case "fb-rate":{const f=a.closest(".fb");f.dataset.rating=a.dataset.v;f.querySelectorAll('[data-act="fb-rate"]').forEach(b=>b.setAttribute("aria-pressed",b===a));f.querySelector(".fb-more").hidden=false;break;}
     case "fb-send":{const f=a.closest(".fb");track("demo_feedback",{source:f.dataset.src,rating:f.dataset.rating,comment:f.querySelector("textarea").value});f.querySelectorAll("button,.fb-more,.fb-q").forEach(x=>x.hidden=true);f.querySelector(".fb-ok").hidden=false;break;}
-    case "calc-send":track("calc_send",{inputs:calcVals(p)});toast("Прототип: расчёт уйдёт в Telegram после ввода контакта");break;
     case "ev":{const pn=document.getElementById("evp");pn.hidden=!pn.hidden;if(!pn.hidden)renderEv();break;}
     case "ev-close":document.getElementById("evp").hidden=true;break;
     case "ev-clear":EV.length=0;document.getElementById("ev-count").textContent="0";renderEv();break;
@@ -938,11 +851,9 @@ document.addEventListener("submit",e=>{
     document.getElementById("pilot-box").innerHTML=pilotForm();
   }
 });
-const calcT={};
 document.addEventListener("input",e=>{
   const el=e.target;
   if(el.matches("[data-phone]")){const v=fmtPhone(el.value);if(v!==el.value)el.value=v;}
-  if(el.matches("[data-calc]")){const k=el.dataset.calc,p=P[S.page];S.calc[p.key][k]=parseFloat(el.value)||0;document.getElementById("calc-out").innerHTML=calcOut(p);clearTimeout(calcT[k]);calcT[k]=setTimeout(()=>track("calc_changed",{field:k,value:S.calc[p.key][k]}),700);}
   if(el.id==="tts-text"){S.tts.text=el.value;const c=document.getElementById("tts-count");if(c)c.textContent=el.value.length;}
 });
 document.addEventListener("change",e=>{
@@ -950,7 +861,7 @@ document.addEventListener("change",e=>{
   if(el.id==="anno-toggle"){S.anno=el.checked;save();document.body.classList.toggle("anno-off",!S.anno);}
   else if(el.id==="tr-toggle"){S.translate=el.checked;renderDemo();track("demo_translation_toggle",{on:S.translate});}
   else if(el.id==="asr-lang"){S.asr.lang=el.value;if(S.asr.state==="done")renderDemo();}
-  else if(el.id==="asr-file"&&el.files&&el.files.length){S.asr.state="proc";renderDemo();setTimeout(()=>{S.asr.state="done";track("asr_used",{asr_lang:S.asr.lang,source:"file"});if(S.tab==="voice")renderDemo();},900);}
+  else if(el.id==="asr-file"&&el.files&&el.files.length){if(!spend("asr"))return;S.asr.state="proc";renderDemo();setTimeout(()=>{S.asr.state="done";track("asr_used",{asr_lang:S.asr.lang,source:"file"});if(S.tab==="voice")renderDemo();},900);}
   else if(el.id==="tts-lang"){const samples=Object.values(p.tts);if(S.tts.text==null||samples.includes(S.tts.text))S.tts.text=null;S.tts.lang=el.value;S.tts.state="idle";renderDemo();}
   else if(el.id==="tts-voice"){S.tts.voice=el.value;}
 });
