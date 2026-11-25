@@ -39,8 +39,8 @@ a{color:inherit}
 .dimtxt{color:var(--dim)}
 .note{font-size:14.5px;color:var(--dim2)}
 .light .note{color:var(--muted)}
-.ph{font-family:var(--mono);font-size:.86em;font-weight:500;color:#F9A196;background:rgba(240,102,92,.14);border-radius:4px;padding:0 4px;letter-spacing:0}
-.light .ph,.card .ph,.tcard .ph{color:#B33A31;background:rgba(240,102,92,.12)}
+.ph{color:#F9A196;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px}
+.light .ph,.card .ph,.tcard .ph{color:#C2412F}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-family:var(--disp);font-weight:700;font-size:15.5px;padding:12px 24px;border-radius:100px;border:1px solid transparent;white-space:nowrap;cursor:pointer;background:none;color:inherit;line-height:1.2}
@@ -146,7 +146,7 @@ a{color:inherit}
 .kvl li > span:first-child{color:var(--dim2)}
 .kvl .v{color:#fff;text-align:right}
 .caption{margin-top:16px;font-size:14px;color:var(--dim2);text-align:center}
-.tr-chk{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;color:var(--dim);cursor:pointer;margin:14px 0 12px}
+.tr-chk{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;color:var(--dim);cursor:pointer;margin:0}
 .tr-chk input{accent-color:var(--turq)}
 .player{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:100px;padding:6px 14px 6px 6px}
 .play{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:0;background:var(--turq);color:#04262B;font-size:14px;cursor:pointer}
@@ -185,8 +185,17 @@ a{color:inherit}
 .k{font-family:var(--mono);font-size:11.5px;color:var(--turq-dk);margin-bottom:14px}
 .card ul li{font-size:14.5px;padding:9px 0 9px 20px;position:relative;border-top:1px solid var(--lineL)}
 .card ul li::before{content:"";position:absolute;left:0;top:18px;width:9px;height:2px;background:var(--turq-dk);border-radius:2px}
-.metrics{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:auto;padding-top:18px;border-top:1px solid var(--lineL)}
-.card > p + .metrics{margin-top:18px}
+.metrics{display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:18px;border-top:1px solid var(--lineL)}
+.grow{flex:1 0 18px}
+.cfoot{padding-top:16px;border-top:1px solid var(--lineL)}
+.cfoot b{font-family:var(--disp);font-weight:700;font-size:15.5px;color:var(--ink);letter-spacing:-.01em}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px;min-height:30px}
+.ctop .k{margin:7px 0 0}
+.ctop .btn{margin:0!important;flex:none;padding:5px 12px;font-size:13px}
+.tr-row{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin:0 0 12px}
+.mlab{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim2)}
+.fade{max-height:330px;overflow:hidden;-webkit-mask:linear-gradient(180deg,#000 62%,transparent);mask:linear-gradient(180deg,#000 62%,transparent)}
+.scrollT{max-height:440px;overflow:auto;padding-right:8px}
 .metrics div{font-size:13px;color:var(--muted)}
 .metrics b{display:block;font-family:var(--disp);font-weight:700;font-size:15.5px;color:var(--ink);letter-spacing:-.01em;margin-bottom:3px}
 .card .btn{align-self:flex-start;margin-top:16px}
@@ -281,17 +290,20 @@ textarea{resize:vertical}
 .link{background:none;border:0;padding:0;color:var(--turq);font:inherit;font-size:14.5px;font-weight:500;cursor:pointer;align-self:flex-start;border-bottom:1px solid rgba(32,180,180,.45)}
 
 /* scenarios flow */
-.flow-wrap{margin-top:44px}
+.flow-wrap{margin-top:48px}
 .flow-wrap h3{margin-bottom:18px}
-.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
-.fstep{flex:1 1 170px;background:#fff;border:1px solid var(--lineL);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;color:var(--muted)}
-.fstep .k{margin-bottom:4px}
-.fout{flex:2 1 280px;background:var(--ink);border-color:var(--ink);color:#fff}
-.fout .k{color:var(--turq)}
-.fout li{font-size:14.5px;padding:6px 0 6px 18px;position:relative;color:rgba(255,255,255,.85)}
-.fout li::before{content:"";position:absolute;left:0;top:15px;width:9px;height:2px;background:var(--turq);border-radius:2px}
-.arr{align-self:center;color:var(--turq-dk);font-size:20px;font-family:var(--disp)}
-@media (max-width:1000px){.flow{flex-direction:column}.arr{transform:rotate(90deg)}.fstep,.fout{flex:none}}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:f}
+.fstep{background:#fff;border:1px solid var(--lineL);border-radius:14px;padding:22px 24px;position:relative;counter-increment:f}
+.fstep::before{content:"0" counter(f);display:block;font-family:var(--disp);font-weight:800;font-size:28px;letter-spacing:-.03em;color:var(--turq-dk);line-height:1;margin-bottom:14px}
+.fstep h4{font-size:17px;margin-bottom:6px}
+.fstep p{font-size:14.5px;color:var(--muted)}
+.fstep:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:22px;width:28px;height:28px;border-radius:50%;background:var(--turq-dk);color:#fff;display:grid;place-items:center;font-size:14px;z-index:1}
+.fout{margin-top:16px;background:var(--ink);border-radius:14px;padding:22px 24px;color:#fff}
+.fout .k{color:var(--turq);margin-bottom:12px}
+.fout ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+.fout li{font-size:14.5px;line-height:1.45;padding-left:16px;position:relative;color:rgba(255,255,255,.86)}
+.fout li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:2px;background:var(--turq);border-radius:2px}
+@media (max-width:1000px){.flow,.fout ul{grid-template-columns:minmax(0,1fr)}.fstep:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-22px;transform:rotate(90deg)}}
 
 /* back office mock */
 .admin{display:grid;grid-template-columns:220px minmax(0,1fr)}
@@ -317,10 +329,6 @@ textarea{resize:vertical}
 .bo-chips{margin-top:26px}
 @media (max-width:760px){.admin{grid-template-columns:minmax(0,1fr)}.admin-nav{border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:10px 8px}.admin-nav li{white-space:nowrap;padding:8px 12px;border-radius:100px}.admin-nav li.on{box-shadow:none}}
 
-/* quote */
-.quote{text-align:center;margin-top:clamp(40px,5vw,64px);padding-top:clamp(36px,4vw,52px);border-top:1px solid var(--line)}
-.quote .claim{font-family:var(--disp);font-weight:700;font-size:clamp(22px,2.8vw,34px);letter-spacing:-.03em;line-height:1.18;max-width:28ch;margin:0 auto}
-.quote .who{margin-top:16px;font-size:15px;color:var(--dim2)}
 
 /* security card */
 .sec-card{margin-top:20px}
@@ -337,15 +345,10 @@ textarea{resize:vertical}
 /* pilot */
 .pilot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 .pilot .head{margin-bottom:24px}
-.weeks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.week{background:#fff;border:1px solid var(--lineL);border-radius:14px;padding:18px 20px}
-.week .w{font-family:var(--mono);font-size:11.5px;color:var(--turq-dk);margin-bottom:8px}
-.week p{font-size:15px;color:var(--ink);font-weight:500;line-height:1.4}
-.minis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.mini{border:1px solid var(--lineL);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
-.mini h4{font-size:16px}
-.mini p{font-size:14px;color:var(--muted)}
-.mini .btn{align-self:flex-start;margin-top:auto}
+.psteps{counter-reset:p;border-top:1px solid var(--lineL)}
+.psteps li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--lineL);font-size:16px;color:var(--ink);font-weight:500;line-height:1.45}
+.psteps li::before{content:"0" counter(p);font-family:var(--mono);font-size:12px;font-weight:400;color:var(--turq-dk);padding-top:4px}
+.alt{margin-top:28px;font-size:15px;color:var(--muted)}
 .lform{gap:16px}
 .lform h3{margin-bottom:4px}
 .light input[type=text],.light input[type=tel],.light input:not([type]),.light select,.light textarea{background:#fff;color:var(--ink);border-color:rgba(14,39,72,.2)}
@@ -357,7 +360,7 @@ textarea{resize:vertical}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .thanks{border:2px solid var(--turq-dk)}
 @media (max-width:1000px){.pilot{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.weeks,.minis,.fgrid{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr)}body{font-size:16px}}
+@media (max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}.nums{gap:24px 16px}body{font-size:16px}}
 
 /* faq */
 .acc .row{border-top:1px solid var(--line)}
@@ -392,7 +395,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 calc(46px + env(safe-area
 .foot-bottom{margin-top:18px;font-size:13px}
 
 /* floating, panels */
-.tg-float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+.tg-float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+body.scrolled .tg-float{opacity:1;pointer-events:auto}
 .evp{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);z-index:80;display:flex;flex-direction:column;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) 14px;box-shadow:-20px 0 50px rgba(0,0,0,.45)}
 .evp-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--disp)}
 .evp-note{background:rgba(255,255,255,.05);border-radius:10px;padding:10px;font-size:13px;color:var(--dim)}
@@ -532,7 +536,10 @@ const UI={
   fb_ph:L("Что улучшить? Необязательно","Nimani yaxshilash kerak? Ixtiyoriy"),fb_send:L("Отправить отзыв","Fikrni yuborish"),fb_ok:L("Спасибо, отзыв получен.","Rahmat, fikringiz qabul qilindi."),
   result:L("результат","natija"),listen:L("Послушать","Tinglash"),
   flow_title:L("Как проходит один звонок","Bitta qo'ng'iroq qanday o'tadi"),flow_out:L("итог","natija"),
-  screenshot_ph:L("Макет интерфейса. [Заменить реальными скриншотами бэк-офиса с метриками продукта]","Interfeys maketi. [Mahsulot metrikalari bilan haqiqiy bek-ofis skrinshotlariga almashtirish]"),
+  screenshot_ph:L("Макет интерфейса, цифры иллюстративные. [Заменить реальными скриншотами бэк-офиса]","Interfeys maketi, raqamlar namunaviy. [Haqiqiy bek-ofis skrinshotlariga almashtirish]"),
+  transcript:L("расшифровка","matn"),
+  alt_contact:L("Нужно согласовать тест внутри компании? Пришлём короткую презентацию с цифрами и кейсами. Или напишите нам в Telegram.","Sinovni kompaniya ichida kelishish kerakmi? Raqamlar va keyslar bilan qisqa taqdimot yuboramiz. Yoki bizga Telegramda yozing."),
+  pdf_btn_long:L("Презентация для руководства","Rahbariyat uchun taqdimot"),
   running:L("идёт","davom etmoqda"),
   st_ai:L("AI-агент","AI-agent"),st_hu:L("→ оператор","→ operator"),st_ok:L("закрыто","yopildi"),st_wa:L("повтор","takror"),
   why_title:L("Почему Sadora AI","Nega Sadora AI"),
@@ -581,9 +588,9 @@ const SH={
     [L("Контроль качества","Sifat nazorati"),L("Выборочно, [N]% звонков","Tanlab, qo'ng'iroqlarning [N]%"),L("Анализ 100% разговоров","Suhbatlarning 100% tahlili")]
   ],
   flow:[
-    {t:L("запуск","ishga tushirish"),d:L("Загрузка базы или событие в CRM","Baza yuklanishi yoki CRMdagi hodisa")},
-    {t:L("звонок","qo'ng'iroq"),d:L("В разрешённое время, с правилами частоты","Ruxsat etilgan vaqtda, chastota qoidalari bilan")},
-    {t:L("диалог","muloqot"),d:L("Идентификация, возражения, ответы на вопросы","Identifikatsiya, e'tirozlar, savollarga javoblar")}
+    {t:L("Запуск","Ishga tushirish"),d:L("Загрузка базы или событие в CRM","Baza yuklanishi yoki CRMdagi hodisa")},
+    {t:L("Звонок","Qo'ng'iroq"),d:L("В разрешённое время, с правилами частоты","Ruxsat etilgan vaqtda, chastota qoidalari bilan")},
+    {t:L("Диалог","Muloqot"),d:L("Идентификация, возражения, ответы на вопросы","Identifikatsiya, e'tirozlar, savollarga javoblar")}
   ],
   bo:{
     title:L("Кампании, звонки и аналитика в одном окне","Kampaniyalar, qo'ng'iroqlar va tahlil bitta oynada"),
@@ -705,6 +712,7 @@ collection:{
   flowOut:[L("Обещание оплаты → CRM и ссылка Payme/Click в SMS или Telegram","To'lov va'dasi → CRM va SMS yoki Telegramda Payme/Click havolasi"),L("Сложный случай → задача в CRM или перевод оператору, если подключена интеграция","Murakkab holat → CRMda vazifa yoki integratsiya ulangan bo'lsa, operatorga uzatish"),L("Не дозвонились → повтор по расписанию","Javob bermadi → jadval bo'yicha takrorlash")],
   boChrome:L("Бэк-офис · кампания «Просрочка 1–30»","Bek-ofis · «Kechikish 1–30» kampaniyasi"),
   kpis:[L("дозвон","bog'lanish"),L("обещаний оплаты","to'lov va'dalari"),L("сумма обещаний","va'dalar summasi"),L("выполнено обещаний","bajarilgan va'dalar")],
+  kpiVals:["86%","1 214",L("1,9 млрд сум","1,9 mlrd so'm"),"71%"],
   boRows:[["#5101","Азиз Р.","1 / 3","ai",L("обещание до 12.12","12.12 gacha va'da")],["#5102","Дилноза К.","2 / 3","wa",L("недозвон, повтор 15:00","javob yo'q, 15:00 da takror")],["#5103","Сергей П.","1 / 3","hu",L("спор по сумме","summa bo'yicha nizo")],["#5104","Малика Т.","1 / 3","ok",L("оплачено","to'landi")]],
   expertise:{t:L("Экспертиза в коллекшене","Undiruv bo'yicha tajriba"),d:L("[N] кампаний для банков и микрофинансовых организаций. Библиотека отработанных сценариев и возражений: запускаемся не с нуля.","Banklar va mikromoliya tashkilotlari uchun [N] ta kampaniya. Sinalgan ssenariylar va e'tirozlar kutubxonasi: noldan boshlamaymiz.")},
   cases:[
@@ -779,6 +787,7 @@ sales:{
   flowOut:[L("Продажа → CRM и ссылка на оформление в SMS или Telegram","Sotuv → CRM va SMS yoki Telegramda rasmiylashtirish havolasi"),L("Горячий лид → задача менеджеру или перевод звонка, если подключена интеграция","Issiq lid → menejerga vazifa yoki integratsiya ulangan bo'lsa, qo'ng'iroqni uzatish"),L("Не дозвонились → повтор по расписанию","Javob bermadi → jadval bo'yicha takrorlash")],
   boChrome:L("Бэк-офис · кампания «Пробный период»","Bek-ofis · «Sinov davri» kampaniyasi"),
   kpis:[L("дозвон","bog'lanish"),L("конверсия в продажу","sotuvga konversiya"),L("выручка","tushum"),L("отказов","rad etishlar")],
+  kpiVals:["84%","6,2%",L("148 млн сум","148 mln so'm"),"37%"],
   boRows:[["#8201","Тимур А.","1 / 2","ai",L("подписка «Семейный»","«Oilaviy» obuna")],["#8202","Нодира С.","1 / 2","wa",L("думает, повтор через 2 дня","o'ylab ko'radi, 2 kundan keyin takror")],["#8203","Ольга В.","1 / 2","hu",L("корпоративный тариф","korporativ tarif")],["#8204","Бахтиёр Ю.","2 / 2","ok",L("годовой тариф","yillik tarif")]],
   expertise:{t:L("Экспертиза в продажах","Savdo bo'yicha tajriba"),d:L("[N] кампаний для телекома, стриминга и банков. Библиотека отработанных сценариев и возражений: запускаемся не с нуля.","Telekom, striming va banklar uchun [N] ta kampaniya. Sinalgan ssenariylar va e'tirozlar kutubxonasi: noldan boshlamaymiz.")},
   cases:[
@@ -838,12 +847,12 @@ function renderHeader(){document.getElementById("site-h").innerHTML=`<div class=
 function hero(p){
   const r=p.recordings.find(x=>x.id===p.heroRec),canTr=r.lang!==S.lang;
   return `<section class="hero" id="b-hero"><div class="wrap inner">${annoBox("hero")}<span class="pill"><span class="d"></span>${t(p.pill)}</span><h1>${h(p.h1)}</h1><p class="sub">${h(p.sub)}</p><div class="acts"><button class="btn btn-primary btn-lg" data-act="go-call" data-cta="hero_call">${t(UI.cta_call)}</button><button class="btn btn-ghost btn-lg" data-act="go-listen" data-cta="hero_listen">${t(UI.cta_listen)}</button></div><p class="note">${t(UI.hero_note)}</p></div></section>
-  <div class="showcase"><div class="wrap"><div class="screen">${chrome(p.heroChrome,UI.example)}<div class="pane">${player(r,"hero")}<div class="call"><div>${canTr?trToggle():""}${turns(r,5)}</div><div class="side"><h4>${t(UI.crm)}</h4>${kvList(r.crm)}</div></div></div></div><p class="caption">${t(UI.mock_caption)}</p></div></div>
+  <div class="showcase"><div class="wrap"><div class="screen">${chrome(p.heroChrome,UI.example)}<div class="pane">${player(r,"hero")}<div class="call"><div><div class="tr-row"><span class="mlab">${t(UI.transcript)}</span>${canTr?trToggle():""}</div><div class="fade">${turns(r,4)}</div></div><div class="side"><h4>${t(UI.crm)}</h4>${kvList(r.crm)}</div></div></div></div><p class="caption">${t(UI.mock_caption)}</p></div></div>
   <div class="band"><div class="wrap nums">${SH.trust.map(s=>`<div class="num"><b>${h(s.v)}</b><span>${t(s.l)}</span></div>`).join("")}</div></div>
   <div class="proof"><div class="wrap"><p class="who">${t(UI.trusted)}</p><div class="logos">${SH.logos.map(x=>`<span>${t(x)}</span>`).join("")}</div></div></div>`;
 }
 
-function problem(p){const pr=p.problem;return sec("problem",`${head(UI.eb_problem,pr.title,pr.lead)}<div class="grid3">${pr.pains.map(x=>`<div class="card"><h3>${h(x.t)}</h3><p>${h(x.d)}</p><div class="metrics"><div><b>${h(x.m)}</b></div></div></div>`).join("")}</div><div class="tcard"><h3>${t(UI.vs_title)}</h3><div class="tbl-wrap"><table class="cmp"><thead><tr><th></th><th>${t(UI.ops)}</th><th>Sadora AI</th></tr></thead><tbody>${SH.compare.map(r=>`<tr><th>${h(r[0])}</th><td>${h(r[1])}</td><td class="hl">${h(r[2])}</td></tr>`).join("")}</tbody></table></div></div>`,true);}
+function problem(p){const pr=p.problem;return sec("problem",`${head(UI.eb_problem,pr.title,pr.lead)}<div class="grid3">${pr.pains.map(x=>`<div class="card"><h3>${h(x.t)}</h3><p>${h(x.d)}</p><div class="grow"></div><div class="metrics"><div><b>${h(x.m)}</b></div></div></div>`).join("")}</div><div class="tcard"><h3>${t(UI.vs_title)}</h3><div class="tbl-wrap"><table class="cmp"><thead><tr><th></th><th>${t(UI.ops)}</th><th>Sadora AI</th></tr></thead><tbody>${SH.compare.map(r=>`<tr><th>${h(r[0])}</th><td>${h(r[1])}</td><td class="hl">${h(r[2])}</td></tr>`).join("")}</tbody></table></div></div>`,true);}
 
 function demo(p){return sec("demo",`${head(UI.eb_demo,UI.demo_title,UI.demo_lead,true)}<div id="demo-body">${demoBody(p)}</div>`);}
 function demoBody(p){const tabs=[["listen",UI.tab_listen],["call",UI.tab_call],["voice",UI.tab_voice]];return `<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${S.tab===k}" data-act="tab" data-v="${k}">${t(l)}</button>`).join("")}</div><div role="tabpanel">${S.tab==="listen"?demoListen(p):S.tab==="call"?demoCall(p):demoVoice(p)}</div>`;}
@@ -853,7 +862,7 @@ function demoListen(p){
   const cur=p.recordings.find(r=>r.id===S.rec[p.key])||p.recordings[0];
   const list=p.recordings.map(r=>`<button class="rec${r.id===cur.id?" on":""}" data-act="rec" data-id="${r.id}" aria-pressed="${r.id===cur.id}"><span class="rec-t">${h(r.title)}</span><span class="rec-m"><span class="lng">${langLabel(r.lang)}</span><span>${r.dur}</span>${r.hard?`<span class="badge">${t(UI.hard)}</span>`:""}</span><span class="rec-r">${h(r.result)}</span></button>`).join("");
   const canTr=!!cur.tr&&cur.lang!=="mix"&&cur.lang!==S.lang;
-  return `<div class="screen">${chrome(UI.rec_chrome,`${p.recordings.length} ${t(UI.rec_count)}`)}<div class="pane listen"><div class="rec-list">${list}</div><div><div class="rv-head"><h3>${h(cur.title)}</h3>${cur.hard?`<span class="badge">${t(UI.hard)}</span>`:""}</div>${player(cur,"demo")}<div class="call"><div>${cur.tr?`${canTr?trToggle():""}${turns(cur)}`:`<p class="dimtxt" style="margin-top:6px">${h(UI.tr_pending)}</p>`}</div><div class="side"><h4>${t(UI.crm)}</h4>${kvList(cur.crm)}</div></div>${fb("listen")}</div></div></div>`;
+  return `<div class="screen">${chrome(UI.rec_chrome,`${p.recordings.length} ${t(UI.rec_count)}`)}<div class="pane listen"><div class="rec-list">${list}</div><div><div class="rv-head"><h3>${h(cur.title)}</h3>${cur.hard?`<span class="badge">${t(UI.hard)}</span>`:""}</div>${player(cur,"demo")}<div class="call"><div><div class="tr-row"><span class="mlab">${t(UI.transcript)}</span>${canTr?trToggle():""}</div>${cur.tr?`<div class="scrollT">${turns(cur)}</div>`:`<p class="dimtxt">${h(UI.tr_pending)}</p>`}</div><div class="side"><h4>${t(UI.crm)}</h4>${kvList(cur.crm)}</div></div>${fb("listen")}</div></div></div>`;
 }
 
 function demoCall(p){
@@ -887,13 +896,13 @@ function demoVoice(p){
   <div class="screen">${chrome(UI.tts_title,"RU · UZ")}<div class="pane stack"><p class="dimtxt">${t(UI.tts_lead)}</p><div class="grid2" style="gap:12px"><div class="fld"><label for="tts-lang">${t(UI.f_lang_short)}</label><select id="tts-lang">${[["uz-lat",UI.uz_lat],["uz-cyr",UI.uz_cyr],["ru",UI.ru]].map(([k,l])=>`<option value="${k}" ${v.lang===k?"selected":""}>${esc(t(l))}</option>`).join("")}</select></div><div class="fld"><label for="tts-voice">${t(UI.voice)}</label><select id="tts-voice">${SH.voices.map(o=>`<option value="${o.id}" ${v.voice===o.id?"selected":""}>${esc(t(o.l))}</option>`).join("")}<option disabled>${esc(t(UI.brand_voice_opt))}</option></select></div></div><div class="fld"><label for="tts-text">${t(UI.tts_text)}</label><textarea id="tts-text" rows="4" maxlength="300">${esc(txt)}</textarea><span class="dur" style="align-self:flex-end"><span id="tts-count">${txt.length}</span> / 300</span></div><div><button class="btn btn-primary" data-act="tts-go" ${v.state==="proc"||off?"disabled":""}>${t(UI.tts_go)}</button></div><div class="out" aria-live="polite">${ttsOut}</div>${v.state==="done"?fb("tts"):""}<p class="anno-inline">Лимит 300 символов, модерация текста и капча защищают от злоупотреблений. Названия голосов — заглушки.</p><button class="link" data-act="to" data-v="b-why" data-cta="tts_brand_voice">${t(UI.brand_voice_link)} →</button></div></div></div>`;
 }
 
-function scenarios(p){return sec("scenarios",`${head(UI.eb_scn,p.scn.title)}<div class="grid3">${p.scn.items.map((x,i)=>`<div class="card"><div class="k">${h(x.when)}</div><h3>${h(x.t)}</h3><p>${h(x.does)}</p><div class="metrics"><div><b>${h(x.res)}</b>${t(UI.result)}</div></div>${x.rec?`<button class="btn btn-line sm" data-act="scn-listen" data-id="${x.rec}" data-scn="${p.key}-${i+1}">▶ ${t(UI.listen)}</button>`:""}</div>`).join("")}</div><div class="flow-wrap"><h3>${t(UI.flow_title)}</h3><div class="flow">${SH.flow.map(f=>`<div class="fstep"><div class="k">${t(f.t)}</div><p>${t(f.d)}</p></div><span class="arr" aria-hidden="true">→</span>`).join("")}<div class="fstep fout"><div class="k">${t(UI.flow_out)}</div><ul>${p.flowOut.map(o=>`<li>${h(o)}</li>`).join("")}</ul></div></div></div>`,true);}
+function scenarios(p){return sec("scenarios",`${head(UI.eb_scn,p.scn.title)}<div class="grid3">${p.scn.items.map((x,i)=>`<div class="card"><div class="ctop"><div class="k">${h(x.when)}</div>${x.rec?`<button class="btn btn-line sm" data-act="scn-listen" data-id="${x.rec}" data-scn="${p.key}-${i+1}">▶ ${t(UI.listen)}</button>`:""}</div><h3>${h(x.t)}</h3><p>${h(x.does)}</p><div class="grow"></div><div class="cfoot"><b>${h(x.res)}</b></div></div>`).join("")}</div><div class="flow-wrap"><h3>${t(UI.flow_title)}</h3><div class="flow">${SH.flow.map(f=>`<div class="fstep"><h4>${t(f.t)}</h4><p>${t(f.d)}</p></div>`).join("")}</div><div class="fout"><div class="k">${t(UI.flow_out)}</div><ul>${p.flowOut.map(o=>`<li>${h(o)}</li>`).join("")}</ul></div></div>`,true);}
 
-function backoffice(p){const b=SH.bo;return sec("backoffice",`${head(UI.eb_bo,b.title,b.lead)}<div class="screen">${chrome(p.boChrome,UI.running)}<div class="admin"><ul class="admin-nav">${b.nav.map((n,i)=>`<li class="${i===0?"on":""}"><span class="ic"></span>${t(n)}</li>`).join("")}</ul><div class="admin-main"><h4>${t(b.kpi_h)}</h4><div class="slots">${p.kpis.map(k=>`<div><b><span class="ph">[N]</span></b>${t(k)}</div>`).join("")}</div><div class="tbl-wrap"><table class="camp"><thead><tr>${b.cols.map(c=>`<th>${t(c)}</th>`).join("")}</tr></thead><tbody>${p.boRows.map(r=>`<tr><td class="id">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="st ${r[3]}"><i></i>${t(UI["st_"+r[3]])}</span></td><td>${h(r[4])}</td></tr>`).join("")}</tbody></table></div></div></div></div><p class="caption">${h(UI.screenshot_ph)}</p><div class="chips bo-chips">${b.features.map(f=>`<span>${t(f)}</span>`).join("")}</div>`);}
+function backoffice(p){const b=SH.bo;return sec("backoffice",`${head(UI.eb_bo,b.title,b.lead)}<div class="screen">${chrome(p.boChrome,UI.running)}<div class="admin"><ul class="admin-nav">${b.nav.map((n,i)=>`<li class="${i===0?"on":""}"><span class="ic"></span>${t(n)}</li>`).join("")}</ul><div class="admin-main"><h4>${t(b.kpi_h)}</h4><div class="slots">${p.kpis.map((k,i)=>`<div><b>${t(p.kpiVals[i])}</b>${t(k)}</div>`).join("")}</div><div class="tbl-wrap"><table class="camp"><thead><tr>${b.cols.map(c=>`<th>${t(c)}</th>`).join("")}</tr></thead><tbody>${p.boRows.map(r=>`<tr><td class="id">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="st ${r[3]}"><i></i>${t(UI["st_"+r[3]])}</span></td><td>${h(r[4])}</td></tr>`).join("")}</tbody></table></div></div></div></div><p class="caption">${h(UI.screenshot_ph)}</p><div class="chips bo-chips">${b.features.map(f=>`<span>${t(f)}</span>`).join("")}</div>`);}
 
 function why(p){const cards=[SH.why[0],SH.why[1],SH.why[2],p.expertise,SH.why[3],SH.why[4]];return sec("why",`${head(UI.eb_why,UI.why_title)}<div class="grid3">${cards.map(c=>`<div class="card"><h3>${t(c.t)}</h3><p>${h(c.d)}</p></div>`).join("")}</div>`,true);}
 
-function cases(p){return sec("cases",`${head(UI.eb_cases,UI.cases_title)}<div class="grid3">${p.cases.map(c=>`<div class="dcard"><div class="k">${t(c.who)}</div><h3>${h(c.task)}</h3><p><span class="lab">${t(UI.solution)}:</span> ${h(c.sol)}</p><div class="metrics" style="margin-top:auto">${c.res.map(r=>`<div><b>${h(r)}</b></div>`).join("")}</div></div>`).join("")}</div><div class="quote"><p class="claim">${h(UI.quote)}</p><p class="who">${h(UI.quote_by)}</p></div>`);}
+function cases(p){return sec("cases",`${head(UI.eb_cases,UI.cases_title)}<div class="grid3">${p.cases.map(c=>`<div class="dcard"><div class="k">${t(c.who)}</div><h3>${h(c.task)}</h3><p><span class="lab">${t(UI.solution)}:</span> ${h(c.sol)}</p><div class="grow"></div><div class="metrics">${c.res.map(r=>`<div><b>${h(r)}</b></div>`).join("")}</div></div>`).join("")}</div>`);}
 
 function integr(p){return sec("integr",`${head(UI.eb_int,UI.int_title,UI.int_lead)}<div class="grid3">${[...SH.int,p.intExtra].map(x=>`<div class="card sm"><h4>${t(x.t)}</h4><p>${h(x.d)}</p></div>`).join("")}</div><div class="card sec-card"><h4>${t(UI.sec_title)}</h4><ul>${[...SH.sec,p.secExtra].map(x=>`<li>${h(x)}</li>`).join("")}</ul></div><div class="acts-left"><button class="btn btn-ink" data-act="to" data-v="b-pilot" data-cta="integr_to_pilot">${t(UI.int_cta)}</button></div>`,true);}
 
@@ -903,7 +912,7 @@ function pilotForm(){
   if(S.leadSent)return `<div class="card thanks"><h3>${h(UI.thanks)}</h3><button class="btn btn-line sm" data-act="tg" data-place="lead_thanks">${t(UI.tg)}</button></div>`;
   return `<form class="card stack lform" data-form="lead" novalidate><h3>${t(UI.form_title)}</h3><div class="fgrid"><div class="fld"><label class="req" for="lead-name">${t(UI.f_name)}</label><input id="lead-name" name="name" type="text" autocomplete="name"></div><div class="fld"><label class="req" for="lead-company">${t(UI.f_company)}</label><input id="lead-company" name="company" type="text" autocomplete="organization"></div><div class="fld"><label for="lead-role">${t(UI.f_role)}</label><input id="lead-role" name="role" type="text" autocomplete="organization-title"></div><div class="fld"><label class="req" for="lead-phone">${t(UI.f_tel)}</label><input id="lead-phone" name="phone" type="tel" inputmode="tel" data-phone placeholder="+998 90 123 45 67" value="${esc(S.demoPhone)}" autocomplete="tel"></div><div class="fld"><label for="lead-contact">${t(UI.f_contact)}</label><input id="lead-contact" name="contact" type="text"></div><div class="fld"><label for="lead-volume">${t(UI.f_volume)}</label><select id="lead-volume" name="volume">${UI.vol.map((o,i)=>`<option value="${i}">${esc(t(o))}</option>`).join("")}</select></div></div><div class="fld"><label for="lead-msg">${t(UI.f_msg)}</label><textarea id="lead-msg" name="msg" rows="3"></textarea></div><label class="chk"><input type="checkbox" name="consent" id="lead-consent"> <span>${h(UI.consent_lead)}</span></label><p class="err" aria-live="polite"></p><div><button class="btn btn-primary btn-lg" type="submit">${t(UI.send_lead)}</button></div></form>`;
 }
-function pilot(){return sec("pilot",`<div class="pilot"><div>${head(UI.eb_pilot,UI.pilot_title,UI.pilot_lead)}<div class="weeks">${SH.pilotSteps.map((s,i)=>`<div class="week"><div class="w">${t(UI.step)} ${i+1}</div><p>${t(s)}</p></div>`).join("")}</div><div class="minis"><div class="mini"><h4>${t(UI.pdf_title)}</h4><p>${t(UI.pdf_d)}</p><button class="btn btn-line sm" data-act="pdf" data-place="pilot">${t(UI.pdf_btn)}</button></div><div class="mini"><h4>${t(UI.msgr_title)}</h4><p>Telegram: <span class="ph">@[аккаунт]</span></p><button class="btn btn-line sm" data-act="tg" data-place="pilot">${t(UI.tg)}</button></div></div></div><div id="pilot-box">${pilotForm()}</div></div>`,true);}
+function pilot(){return sec("pilot",`<div class="pilot"><div>${head(UI.eb_pilot,UI.pilot_title,UI.pilot_lead)}<ol class="psteps">${SH.pilotSteps.map(s=>`<li>${t(s)}</li>`).join("")}</ol><div class="alt"><p>${t(UI.alt_contact)}</p><div class="acts-left" style="margin-top:14px"><button class="btn btn-line sm" data-act="pdf" data-place="pilot">${t(UI.pdf_btn_long)}</button><button class="btn btn-line sm" data-act="tg" data-place="pilot">${t(UI.tg)}</button></div></div></div><div id="pilot-box">${pilotForm()}</div></div>`,true);}
 
 function faq(p){const list=[SH.faq[0],SH.faq[1],p.faq,...SH.faq.slice(2)];return sec("faq",`${head(UI.eb_faq,UI.faq_title)}<div class="acc">${list.map((f,i)=>`<details class="row" data-q="${i+1}"><summary>${t(f.q)}</summary><div class="body"><p>${h(f.a)}</p></div></details>`).join("")}</div>`);}
 
@@ -1038,6 +1047,7 @@ document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches(
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("evp").hidden=true;const dd=document.querySelector(".dd[open]");if(dd)dd.open=false;}});
 window.addEventListener("hashchange",()=>{route();render();window.scrollTo(0,0);track("page_view",{referrer:"internal"});});
 
+window.addEventListener("scroll",()=>{document.body.classList.toggle("scrolled",window.scrollY>700)},{passive:true});
 route();render();track("page_view",{referrer:document.referrer||"(прямой заход)"});
 })();
 </script>
